@@ -21,20 +21,22 @@ func TestEndpointServiceResourceZones(t *testing.T) {
 		t.Fatalf("cannot build the provider configuration: %v", err)
 	}
 	r := p.Resources["alicloud_privatelink_vpc_endpoint_service"].TerraformResource
-	nlb := func(zone any) map[string]any {
-		m := map[string]any{"resource_id": "nlb-gfvi1lgpi28b7v72qa", "resource_type": "nlb"}
+	attachment := func(id, typ string, zone any) map[string]any {
+		m := map[string]any{"resource_id": id, "resource_type": typ}
 		if zone != nil {
 			m["zone_id"] = zone
 		}
 		return m
 	}
+	nlb := func(zone any) map[string]any { return attachment("nlb-gfvi1lgpi28b7v72qa", "nlb", zone) }
+	slb := func(zone any) map[string]any { return attachment("lb-2zehjr8wtkdyivxkxvqgs", "slb", zone) }
 	cases := map[string]struct {
 		resources []any
 		want      int
 	}{
 		"SameNLBInTwoZones":   {resources: []any{nlb("cn-heyuan-a"), nlb("cn-heyuan-b")}, want: 2},
 		"SameNLBAndZoneTwice": {resources: []any{nlb("cn-heyuan-a"), nlb("cn-heyuan-a")}, want: 1},
-		"SLBWithoutAZone":     {resources: []any{nlb(nil), nlb("")}, want: 1},
+		"SLBWithoutAZone":     {resources: []any{slb(nil), slb("")}, want: 1},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
