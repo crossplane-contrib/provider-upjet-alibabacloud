@@ -96,7 +96,6 @@ var GroupMap = map[string]GroupKindCalculator{
 	"alicloud_cr_ee_sync_rule":                ReplaceGroupWords("cr", 1),
 	"alicloud_cr_endpoint_acl_policy":         ReplaceGroupWords("cr", 1),
 	"alicloud_cr_namespace":                   ReplaceGroupWords("cr", 1),
-	"alicloud_cr_repo":                        ReplaceGroupWords("cr", 1),
 	"alicloud_cr_scan_rule":                   ReplaceGroupWords("cr", 1),
 	"alicloud_cr_storage_domain_routing_rule": ReplaceGroupWords("cr", 1),
 	"alicloud_cr_vpc_endpoint_linked_vpc":     ReplaceGroupWords("cr", 1),

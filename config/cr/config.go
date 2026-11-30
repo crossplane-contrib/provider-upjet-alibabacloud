@@ -86,10 +86,6 @@ func Configure(p *config.Provider) {
 		r.Kind = "RegistryNamespace"
 	})
 
-	p.AddResourceConfigurator("alicloud_cr_repo", func(r *config.Resource) {
-		r.ShortGroup = "cr"
-	})
-
 	p.AddResourceConfigurator("alicloud_cr_scan_rule", func(r *config.Resource) {
 		r.ShortGroup = "cr"
 	})

@@ -61,7 +61,6 @@ import (
 	eesyncrule "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/eesyncrule"
 	endpointaclpolicy "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/endpointaclpolicy"
 	registrynamespace "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/registrynamespace"
-	repo "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/repo"
 	scanrule "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/scanrule"
 	storagedomainroutingrule "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/storagedomainroutingrule"
 	vpcendpointlinkedvpc "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/namespaced/cr/vpcendpointlinkedvpc"
@@ -298,7 +297,6 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		eesyncrule.Setup,
 		endpointaclpolicy.Setup,
 		registrynamespace.Setup,
-		repo.Setup,
 		scanrule.Setup,
 		storagedomainroutingrule.Setup,
 		vpcendpointlinkedvpc.Setup,
@@ -541,7 +539,6 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		eesyncrule.SetupGated,
 		endpointaclpolicy.SetupGated,
 		registrynamespace.SetupGated,
-		repo.SetupGated,
 		scanrule.SetupGated,
 		storagedomainroutingrule.SetupGated,
 		vpcendpointlinkedvpc.SetupGated,
@@ -783,7 +780,6 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		eesyncrule.SetupWebhookWithManager,
 		endpointaclpolicy.SetupWebhookWithManager,
 		registrynamespace.SetupWebhookWithManager,
-		repo.SetupWebhookWithManager,
 		scanrule.SetupWebhookWithManager,
 		storagedomainroutingrule.SetupWebhookWithManager,
 		vpcendpointlinkedvpc.SetupWebhookWithManager,
