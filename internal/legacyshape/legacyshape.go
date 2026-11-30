@@ -14,6 +14,8 @@
 // therefore drop these values when decoding, and the provider reports the
 // resource Synced=False until it is migrated, rather than reinterpreting what
 // 1.x stored.
+//
+// The cr Repo kind drops its status-only domainList the same way, with Drop.
 package legacyshape
 
 import (
