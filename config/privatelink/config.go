@@ -45,8 +45,10 @@ func Configure(p *config.Provider) {
 		// and resource_type only, so the same backend attached in two zones
 		// collapses into one element, and only one zone reaches
 		// CreateVpcEndpointService (#212). Hash zone_id too, as provider 2.2.0
-		// does (aliyun/terraform-provider-alicloud#11104); the rest of that
-		// fix is already in 2.0.0. Drop this once the pin is 2.2.0 or later.
+		// does (alicloud/service/privatelink/
+		// resource_alicloud_privatelink_vpc_endpoint_service.go at v2.2.0);
+		// the rest of that fix is already in 2.0.0. Drop this once the pin is
+		// 2.2.0 or later.
 		if s, ok := r.TerraformResource.Schema["resource"]; ok {
 			s.Set = endpointServiceResourceHash
 		}
