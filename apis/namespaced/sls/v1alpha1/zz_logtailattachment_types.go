@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LogtailAttachmentInitParameters struct {
@@ -23,11 +22,11 @@ type LogtailAttachmentInitParameters struct {
 
 	// Reference to a LogtailConfig in sls to populate logtailConfigName.
 	// +kubebuilder:validation:Optional
-	LogtailConfigNameRef *v1.NamespacedReference `json:"logtailConfigNameRef,omitempty" tf:"-"`
+	LogtailConfigNameRef *v2.NamespacedReference `json:"logtailConfigNameRef,omitempty" tf:"-"`
 
 	// Selector for a LogtailConfig in sls to populate logtailConfigName.
 	// +kubebuilder:validation:Optional
-	LogtailConfigNameSelector *v1.NamespacedSelector `json:"logtailConfigNameSelector,omitempty" tf:"-"`
+	LogtailConfigNameSelector *v2.NamespacedSelector `json:"logtailConfigNameSelector,omitempty" tf:"-"`
 
 	// The machine group name, which is unique in the same project.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/sls/v1alpha1.MachineGroup
@@ -36,11 +35,11 @@ type LogtailAttachmentInitParameters struct {
 
 	// Reference to a MachineGroup in sls to populate machineGroupName.
 	// +kubebuilder:validation:Optional
-	MachineGroupNameRef *v1.NamespacedReference `json:"machineGroupNameRef,omitempty" tf:"-"`
+	MachineGroupNameRef *v2.NamespacedReference `json:"machineGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a MachineGroup in sls to populate machineGroupName.
 	// +kubebuilder:validation:Optional
-	MachineGroupNameSelector *v1.NamespacedSelector `json:"machineGroupNameSelector,omitempty" tf:"-"`
+	MachineGroupNameSelector *v2.NamespacedSelector `json:"machineGroupNameSelector,omitempty" tf:"-"`
 
 	// The project name to the log store belongs.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/sls/v1alpha1.Project
@@ -49,11 +48,11 @@ type LogtailAttachmentInitParameters struct {
 
 	// Reference to a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectRef *v1.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
+	ProjectRef *v2.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
 
 	// Selector for a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectSelector *v1.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
+	ProjectSelector *v2.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
 }
 
 type LogtailAttachmentObservation struct {
@@ -81,11 +80,11 @@ type LogtailAttachmentParameters struct {
 
 	// Reference to a LogtailConfig in sls to populate logtailConfigName.
 	// +kubebuilder:validation:Optional
-	LogtailConfigNameRef *v1.NamespacedReference `json:"logtailConfigNameRef,omitempty" tf:"-"`
+	LogtailConfigNameRef *v2.NamespacedReference `json:"logtailConfigNameRef,omitempty" tf:"-"`
 
 	// Selector for a LogtailConfig in sls to populate logtailConfigName.
 	// +kubebuilder:validation:Optional
-	LogtailConfigNameSelector *v1.NamespacedSelector `json:"logtailConfigNameSelector,omitempty" tf:"-"`
+	LogtailConfigNameSelector *v2.NamespacedSelector `json:"logtailConfigNameSelector,omitempty" tf:"-"`
 
 	// The machine group name, which is unique in the same project.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/sls/v1alpha1.MachineGroup
@@ -95,11 +94,11 @@ type LogtailAttachmentParameters struct {
 
 	// Reference to a MachineGroup in sls to populate machineGroupName.
 	// +kubebuilder:validation:Optional
-	MachineGroupNameRef *v1.NamespacedReference `json:"machineGroupNameRef,omitempty" tf:"-"`
+	MachineGroupNameRef *v2.NamespacedReference `json:"machineGroupNameRef,omitempty" tf:"-"`
 
 	// Selector for a MachineGroup in sls to populate machineGroupName.
 	// +kubebuilder:validation:Optional
-	MachineGroupNameSelector *v1.NamespacedSelector `json:"machineGroupNameSelector,omitempty" tf:"-"`
+	MachineGroupNameSelector *v2.NamespacedSelector `json:"machineGroupNameSelector,omitempty" tf:"-"`
 
 	// The project name to the log store belongs.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/sls/v1alpha1.Project
@@ -109,11 +108,11 @@ type LogtailAttachmentParameters struct {
 
 	// Reference to a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectRef *v1.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
+	ProjectRef *v2.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
 
 	// Selector for a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectSelector *v1.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
+	ProjectSelector *v2.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -140,8 +139,8 @@ type LogtailAttachmentSpec struct {
 
 // LogtailAttachmentStatus defines the observed state of LogtailAttachment.
 type LogtailAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LogtailAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LogtailAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

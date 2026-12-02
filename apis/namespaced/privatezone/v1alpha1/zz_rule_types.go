@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ForwardIpsInitParameters struct {
@@ -51,11 +50,11 @@ type RuleInitParameters struct {
 
 	// Reference to a Endpoint in privatezone to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDRef *v1.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
+	EndpointIDRef *v2.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint in privatezone to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDSelector *v1.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
+	EndpointIDSelector *v2.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
 
 	// Forwarding target. See forward_ips below.
 	ForwardIps []ForwardIpsInitParameters `json:"forwardIps,omitempty" tf:"forward_ips,omitempty"`
@@ -99,11 +98,11 @@ type RuleParameters struct {
 
 	// Reference to a Endpoint in privatezone to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDRef *v1.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
+	EndpointIDRef *v2.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint in privatezone to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDSelector *v1.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
+	EndpointIDSelector *v2.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
 
 	// Forwarding target. See forward_ips below.
 	// +kubebuilder:validation:Optional
@@ -146,8 +145,8 @@ type RuleSpec struct {
 
 // RuleStatus defines the observed state of Rule.
 type RuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

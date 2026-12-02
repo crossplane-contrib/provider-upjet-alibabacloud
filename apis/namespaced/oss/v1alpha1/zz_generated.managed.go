@@ -6,1004 +6,1004 @@
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this AccessPoint.
-func (mg *AccessPoint) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *AccessPoint) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this AccessPoint.
-func (mg *AccessPoint) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *AccessPoint) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this AccessPoint.
-func (mg *AccessPoint) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *AccessPoint) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this AccessPoint.
-func (mg *AccessPoint) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *AccessPoint) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this AccessPoint.
-func (mg *AccessPoint) SetConditions(c ...xpv1.Condition) {
+func (mg *AccessPoint) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this AccessPoint.
-func (mg *AccessPoint) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *AccessPoint) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this AccessPoint.
-func (mg *AccessPoint) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *AccessPoint) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this AccessPoint.
-func (mg *AccessPoint) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *AccessPoint) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *AccountPublicAccessBlock) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *AccountPublicAccessBlock) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *AccountPublicAccessBlock) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *AccountPublicAccessBlock) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) SetConditions(c ...xpv1.Condition) {
+func (mg *AccountPublicAccessBlock) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *AccountPublicAccessBlock) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *AccountPublicAccessBlock) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this AccountPublicAccessBlock.
-func (mg *AccountPublicAccessBlock) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *AccountPublicAccessBlock) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this Bucket.
-func (mg *Bucket) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *Bucket) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this Bucket.
-func (mg *Bucket) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *Bucket) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this Bucket.
-func (mg *Bucket) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *Bucket) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this Bucket.
-func (mg *Bucket) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *Bucket) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this Bucket.
-func (mg *Bucket) SetConditions(c ...xpv1.Condition) {
+func (mg *Bucket) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this Bucket.
-func (mg *Bucket) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *Bucket) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this Bucket.
-func (mg *Bucket) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *Bucket) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this Bucket.
-func (mg *Bucket) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *Bucket) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketACL.
-func (mg *BucketACL) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketACL) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketACL.
-func (mg *BucketACL) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketACL) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketACL.
-func (mg *BucketACL) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketACL) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketACL.
-func (mg *BucketACL) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketACL) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketACL.
-func (mg *BucketACL) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketACL) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketACL.
-func (mg *BucketACL) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketACL) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketACL.
-func (mg *BucketACL) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketACL) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketACL.
-func (mg *BucketACL) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketACL) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketAccessMonitor) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketAccessMonitor) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketAccessMonitor) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketAccessMonitor) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketAccessMonitor) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketAccessMonitor) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketAccessMonitor) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketAccessMonitor.
-func (mg *BucketAccessMonitor) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketAccessMonitor) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketCname.
-func (mg *BucketCname) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketCname) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketCname.
-func (mg *BucketCname) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketCname) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketCname.
-func (mg *BucketCname) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketCname) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketCname.
-func (mg *BucketCname) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketCname) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketCname.
-func (mg *BucketCname) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketCname) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketCname.
-func (mg *BucketCname) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketCname) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketCname.
-func (mg *BucketCname) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketCname) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketCname.
-func (mg *BucketCname) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketCname) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketCnameToken.
-func (mg *BucketCnameToken) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketCnameToken) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketCnameToken.
-func (mg *BucketCnameToken) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketCnameToken) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketCnameToken.
-func (mg *BucketCnameToken) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketCnameToken) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketCnameToken.
-func (mg *BucketCnameToken) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketCnameToken) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketCnameToken.
-func (mg *BucketCnameToken) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketCnameToken) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketCnameToken.
-func (mg *BucketCnameToken) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketCnameToken) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketCnameToken.
-func (mg *BucketCnameToken) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketCnameToken) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketCnameToken.
-func (mg *BucketCnameToken) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketCnameToken) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketCors.
-func (mg *BucketCors) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketCors) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketCors.
-func (mg *BucketCors) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketCors) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketCors.
-func (mg *BucketCors) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketCors) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketCors.
-func (mg *BucketCors) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketCors) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketCors.
-func (mg *BucketCors) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketCors) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketCors.
-func (mg *BucketCors) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketCors) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketCors.
-func (mg *BucketCors) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketCors) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketCors.
-func (mg *BucketCors) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketCors) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketDataRedundancyTransition) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketDataRedundancyTransition) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketDataRedundancyTransition) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketDataRedundancyTransition) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketDataRedundancyTransition) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketDataRedundancyTransition) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketDataRedundancyTransition) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketDataRedundancyTransition.
-func (mg *BucketDataRedundancyTransition) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketDataRedundancyTransition) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketHTTPSConfig) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketHTTPSConfig) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketHTTPSConfig) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketHTTPSConfig) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketHTTPSConfig) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketHTTPSConfig) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketHTTPSConfig) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketHTTPSConfig.
-func (mg *BucketHTTPSConfig) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketHTTPSConfig) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketLogging.
-func (mg *BucketLogging) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketLogging) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketLogging.
-func (mg *BucketLogging) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketLogging) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketLogging.
-func (mg *BucketLogging) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketLogging) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketLogging.
-func (mg *BucketLogging) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketLogging) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketLogging.
-func (mg *BucketLogging) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketLogging) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketLogging.
-func (mg *BucketLogging) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketLogging) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketLogging.
-func (mg *BucketLogging) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketLogging) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketLogging.
-func (mg *BucketLogging) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketLogging) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketMetaQuery.
-func (mg *BucketMetaQuery) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketMetaQuery) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketMetaQuery.
-func (mg *BucketMetaQuery) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketMetaQuery) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketMetaQuery.
-func (mg *BucketMetaQuery) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketMetaQuery) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketMetaQuery.
-func (mg *BucketMetaQuery) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketMetaQuery) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketMetaQuery.
-func (mg *BucketMetaQuery) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketMetaQuery) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketMetaQuery.
-func (mg *BucketMetaQuery) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketMetaQuery) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketMetaQuery.
-func (mg *BucketMetaQuery) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketMetaQuery) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketMetaQuery.
-func (mg *BucketMetaQuery) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketMetaQuery) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketObject.
-func (mg *BucketObject) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketObject) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketObject.
-func (mg *BucketObject) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketObject) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketObject.
-func (mg *BucketObject) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketObject) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketObject.
-func (mg *BucketObject) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketObject) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketObject.
-func (mg *BucketObject) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketObject) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketObject.
-func (mg *BucketObject) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketObject) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketObject.
-func (mg *BucketObject) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketObject) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketObject.
-func (mg *BucketObject) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketObject) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketPolicy.
-func (mg *BucketPolicy) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketPolicy) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketPolicy.
-func (mg *BucketPolicy) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketPolicy) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketPolicy.
-func (mg *BucketPolicy) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketPolicy) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketPolicy.
-func (mg *BucketPolicy) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketPolicy) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketPolicy.
-func (mg *BucketPolicy) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketPolicy) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketPolicy.
-func (mg *BucketPolicy) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketPolicy) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketPolicy.
-func (mg *BucketPolicy) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketPolicy) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketPolicy.
-func (mg *BucketPolicy) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketPolicy) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketPublicAccessBlock) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketPublicAccessBlock) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketPublicAccessBlock) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketPublicAccessBlock) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketPublicAccessBlock) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketPublicAccessBlock) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketPublicAccessBlock) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketPublicAccessBlock.
-func (mg *BucketPublicAccessBlock) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketPublicAccessBlock) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketReferer.
-func (mg *BucketReferer) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketReferer) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketReferer.
-func (mg *BucketReferer) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketReferer) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketReferer.
-func (mg *BucketReferer) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketReferer) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketReferer.
-func (mg *BucketReferer) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketReferer) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketReferer.
-func (mg *BucketReferer) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketReferer) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketReferer.
-func (mg *BucketReferer) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketReferer) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketReferer.
-func (mg *BucketReferer) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketReferer) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketReferer.
-func (mg *BucketReferer) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketReferer) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketReplication.
-func (mg *BucketReplication) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketReplication) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketReplication.
-func (mg *BucketReplication) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketReplication) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketReplication.
-func (mg *BucketReplication) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketReplication) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketReplication.
-func (mg *BucketReplication) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketReplication) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketReplication.
-func (mg *BucketReplication) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketReplication) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketReplication.
-func (mg *BucketReplication) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketReplication) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketReplication.
-func (mg *BucketReplication) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketReplication) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketReplication.
-func (mg *BucketReplication) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketReplication) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketRequestPayment.
-func (mg *BucketRequestPayment) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketRequestPayment) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketRequestPayment.
-func (mg *BucketRequestPayment) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketRequestPayment) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketRequestPayment.
-func (mg *BucketRequestPayment) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketRequestPayment) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketRequestPayment.
-func (mg *BucketRequestPayment) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketRequestPayment) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketRequestPayment.
-func (mg *BucketRequestPayment) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketRequestPayment) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketRequestPayment.
-func (mg *BucketRequestPayment) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketRequestPayment) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketRequestPayment.
-func (mg *BucketRequestPayment) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketRequestPayment) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketRequestPayment.
-func (mg *BucketRequestPayment) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketRequestPayment) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketServerSideEncryption) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketServerSideEncryption) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketServerSideEncryption) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketServerSideEncryption) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketServerSideEncryption) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketServerSideEncryption) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketServerSideEncryption) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketServerSideEncryption.
-func (mg *BucketServerSideEncryption) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketServerSideEncryption) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketStyle.
-func (mg *BucketStyle) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketStyle) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketStyle.
-func (mg *BucketStyle) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketStyle) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketStyle.
-func (mg *BucketStyle) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketStyle) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketStyle.
-func (mg *BucketStyle) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketStyle) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketStyle.
-func (mg *BucketStyle) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketStyle) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketStyle.
-func (mg *BucketStyle) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketStyle) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketStyle.
-func (mg *BucketStyle) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketStyle) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketStyle.
-func (mg *BucketStyle) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketStyle) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketTransferAcceleration) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketTransferAcceleration) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketTransferAcceleration) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketTransferAcceleration) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketTransferAcceleration) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketTransferAcceleration) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketTransferAcceleration) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketTransferAcceleration.
-func (mg *BucketTransferAcceleration) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketTransferAcceleration) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketUserDefinedLogFields) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketUserDefinedLogFields) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketUserDefinedLogFields) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketUserDefinedLogFields) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketUserDefinedLogFields) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketUserDefinedLogFields) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketUserDefinedLogFields) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketUserDefinedLogFields.
-func (mg *BucketUserDefinedLogFields) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketUserDefinedLogFields) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketVersioning.
-func (mg *BucketVersioning) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketVersioning) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketVersioning.
-func (mg *BucketVersioning) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketVersioning) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketVersioning.
-func (mg *BucketVersioning) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketVersioning) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketVersioning.
-func (mg *BucketVersioning) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketVersioning) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketVersioning.
-func (mg *BucketVersioning) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketVersioning) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketVersioning.
-func (mg *BucketVersioning) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketVersioning) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketVersioning.
-func (mg *BucketVersioning) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketVersioning) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketVersioning.
-func (mg *BucketVersioning) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketVersioning) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketWebsite.
-func (mg *BucketWebsite) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketWebsite) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketWebsite.
-func (mg *BucketWebsite) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketWebsite) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketWebsite.
-func (mg *BucketWebsite) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketWebsite) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketWebsite.
-func (mg *BucketWebsite) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketWebsite) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketWebsite.
-func (mg *BucketWebsite) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketWebsite) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketWebsite.
-func (mg *BucketWebsite) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketWebsite) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketWebsite.
-func (mg *BucketWebsite) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketWebsite) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketWebsite.
-func (mg *BucketWebsite) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketWebsite) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this BucketWorm.
-func (mg *BucketWorm) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *BucketWorm) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this BucketWorm.
-func (mg *BucketWorm) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *BucketWorm) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this BucketWorm.
-func (mg *BucketWorm) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *BucketWorm) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this BucketWorm.
-func (mg *BucketWorm) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *BucketWorm) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this BucketWorm.
-func (mg *BucketWorm) SetConditions(c ...xpv1.Condition) {
+func (mg *BucketWorm) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this BucketWorm.
-func (mg *BucketWorm) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *BucketWorm) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this BucketWorm.
-func (mg *BucketWorm) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *BucketWorm) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this BucketWorm.
-func (mg *BucketWorm) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *BucketWorm) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

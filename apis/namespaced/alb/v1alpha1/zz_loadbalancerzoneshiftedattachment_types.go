@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LoadBalancerZoneShiftedAttachmentInitParameters struct {
@@ -22,11 +21,11 @@ type LoadBalancerZoneShiftedAttachmentInitParameters struct {
 
 	// Reference to a LoadBalancer in alb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDRef *v1.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
+	LoadBalancerIDRef *v2.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadBalancer in alb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDSelector *v1.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
+	LoadBalancerIDSelector *v2.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
 
 	// The VSwitch corresponding to the zone. By default, each zone uses one VSwitch and one subnet.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -34,11 +33,11 @@ type LoadBalancerZoneShiftedAttachmentInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// The ID of the zone.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -47,11 +46,11 @@ type LoadBalancerZoneShiftedAttachmentInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDRef *v1.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
+	ZoneIDRef *v2.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDSelector *v1.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
+	ZoneIDSelector *v2.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
 type LoadBalancerZoneShiftedAttachmentObservation struct {
@@ -81,11 +80,11 @@ type LoadBalancerZoneShiftedAttachmentParameters struct {
 
 	// Reference to a LoadBalancer in alb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDRef *v1.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
+	LoadBalancerIDRef *v2.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadBalancer in alb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDSelector *v1.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
+	LoadBalancerIDSelector *v2.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -99,11 +98,11 @@ type LoadBalancerZoneShiftedAttachmentParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// The ID of the zone.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -113,11 +112,11 @@ type LoadBalancerZoneShiftedAttachmentParameters struct {
 
 	// Reference to a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDRef *v1.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
+	ZoneIDRef *v2.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDSelector *v1.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
+	ZoneIDSelector *v2.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
 // LoadBalancerZoneShiftedAttachmentSpec defines the desired state of LoadBalancerZoneShiftedAttachment
@@ -139,8 +138,8 @@ type LoadBalancerZoneShiftedAttachmentSpec struct {
 
 // LoadBalancerZoneShiftedAttachmentStatus defines the observed state of LoadBalancerZoneShiftedAttachment.
 type LoadBalancerZoneShiftedAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadBalancerZoneShiftedAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadBalancerZoneShiftedAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

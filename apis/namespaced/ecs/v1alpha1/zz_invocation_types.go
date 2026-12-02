@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type InvocationInitParameters struct {
@@ -22,11 +21,11 @@ type InvocationInitParameters struct {
 
 	// Reference to a Command in ecs to populate commandId.
 	// +kubebuilder:validation:Optional
-	CommandIDRef *v1.NamespacedReference `json:"commandIdRef,omitempty" tf:"-"`
+	CommandIDRef *v2.NamespacedReference `json:"commandIdRef,omitempty" tf:"-"`
 
 	// Selector for a Command in ecs to populate commandId.
 	// +kubebuilder:validation:Optional
-	CommandIDSelector *v1.NamespacedSelector `json:"commandIdSelector,omitempty" tf:"-"`
+	CommandIDSelector *v2.NamespacedSelector `json:"commandIdSelector,omitempty" tf:"-"`
 
 	// The schedule on which the recurring execution of the command takes place. Take note of the following items:
 	Frequency *string `json:"frequency,omitempty" tf:"frequency,omitempty"`
@@ -38,11 +37,11 @@ type InvocationInitParameters struct {
 
 	// References to Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRefs []v1.NamespacedReference `json:"instanceIdRefs,omitempty" tf:"-"`
+	InstanceIDRefs []v2.NamespacedReference `json:"instanceIdRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The key-value pairs of custom parameters to be passed in when the custom parameter feature is enabled.  Number of custom parameters: 0 to 10.
 	// +mapType=granular
@@ -103,11 +102,11 @@ type InvocationParameters struct {
 
 	// Reference to a Command in ecs to populate commandId.
 	// +kubebuilder:validation:Optional
-	CommandIDRef *v1.NamespacedReference `json:"commandIdRef,omitempty" tf:"-"`
+	CommandIDRef *v2.NamespacedReference `json:"commandIdRef,omitempty" tf:"-"`
 
 	// Selector for a Command in ecs to populate commandId.
 	// +kubebuilder:validation:Optional
-	CommandIDSelector *v1.NamespacedSelector `json:"commandIdSelector,omitempty" tf:"-"`
+	CommandIDSelector *v2.NamespacedSelector `json:"commandIdSelector,omitempty" tf:"-"`
 
 	// The schedule on which the recurring execution of the command takes place. Take note of the following items:
 	// +kubebuilder:validation:Optional
@@ -121,11 +120,11 @@ type InvocationParameters struct {
 
 	// References to Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRefs []v1.NamespacedReference `json:"instanceIdRefs,omitempty" tf:"-"`
+	InstanceIDRefs []v2.NamespacedReference `json:"instanceIdRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The key-value pairs of custom parameters to be passed in when the custom parameter feature is enabled.  Number of custom parameters: 0 to 10.
 	// +kubebuilder:validation:Optional
@@ -173,8 +172,8 @@ type InvocationSpec struct {
 
 // InvocationStatus defines the observed state of Invocation.
 type InvocationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InvocationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InvocationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

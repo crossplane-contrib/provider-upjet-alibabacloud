@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type EndpointAclInitParameters struct {
@@ -29,11 +28,11 @@ type EndpointAclInitParameters struct {
 
 	// Reference to a Endpoint in messageservice to populate endpointType.
 	// +kubebuilder:validation:Optional
-	EndpointTypeRef *v1.NamespacedReference `json:"endpointTypeRef,omitempty" tf:"-"`
+	EndpointTypeRef *v2.NamespacedReference `json:"endpointTypeRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint in messageservice to populate endpointType.
 	// +kubebuilder:validation:Optional
-	EndpointTypeSelector *v1.NamespacedSelector `json:"endpointTypeSelector,omitempty" tf:"-"`
+	EndpointTypeSelector *v2.NamespacedSelector `json:"endpointTypeSelector,omitempty" tf:"-"`
 }
 
 type EndpointAclObservation struct {
@@ -69,11 +68,11 @@ type EndpointAclParameters struct {
 
 	// Reference to a Endpoint in messageservice to populate endpointType.
 	// +kubebuilder:validation:Optional
-	EndpointTypeRef *v1.NamespacedReference `json:"endpointTypeRef,omitempty" tf:"-"`
+	EndpointTypeRef *v2.NamespacedReference `json:"endpointTypeRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint in messageservice to populate endpointType.
 	// +kubebuilder:validation:Optional
-	EndpointTypeSelector *v1.NamespacedSelector `json:"endpointTypeSelector,omitempty" tf:"-"`
+	EndpointTypeSelector *v2.NamespacedSelector `json:"endpointTypeSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -100,8 +99,8 @@ type EndpointAclSpec struct {
 
 // EndpointAclStatus defines the observed state of EndpointAcl.
 type EndpointAclStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EndpointAclObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EndpointAclObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AdvancedDataPoliciesInitParameters struct {
@@ -243,11 +242,11 @@ type BackupPolicyInitParameters struct {
 
 	// Reference to a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDRef *v1.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
+	DBClusterIDRef *v2.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDSelector *v1.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
+	DBClusterIDSelector *v2.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
 
 	// The Id of cluster that can run database.The backup frequency. Valid values are Normal, 2/24H, 3/24H, 4/24H.Default to Normal.
 	DataLevel1BackupFrequency *string `json:"dataLevel1BackupFrequency,omitempty" tf:"data_level1_backup_frequency,omitempty"`
@@ -397,11 +396,11 @@ type BackupPolicyParameters struct {
 
 	// Reference to a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDRef *v1.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
+	DBClusterIDRef *v2.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDSelector *v1.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
+	DBClusterIDSelector *v2.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
 
 	// The Id of cluster that can run database.The backup frequency. Valid values are Normal, 2/24H, 3/24H, 4/24H.Default to Normal.
 	// +kubebuilder:validation:Optional
@@ -483,8 +482,8 @@ type BackupPolicySpec struct {
 
 // BackupPolicyStatus defines the observed state of BackupPolicy.
 type BackupPolicyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BackupPolicyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BackupPolicyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

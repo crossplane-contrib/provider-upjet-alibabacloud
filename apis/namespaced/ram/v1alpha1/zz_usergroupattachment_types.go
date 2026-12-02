@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type UserGroupAttachmentInitParameters struct {
@@ -23,11 +22,11 @@ type UserGroupAttachmentInitParameters struct {
 
 	// Reference to a Group in ram to populate groupName.
 	// +kubebuilder:validation:Optional
-	GroupNameRef *v1.NamespacedReference `json:"groupNameRef,omitempty" tf:"-"`
+	GroupNameRef *v2.NamespacedReference `json:"groupNameRef,omitempty" tf:"-"`
 
 	// Selector for a Group in ram to populate groupName.
 	// +kubebuilder:validation:Optional
-	GroupNameSelector *v1.NamespacedSelector `json:"groupNameSelector,omitempty" tf:"-"`
+	GroupNameSelector *v2.NamespacedSelector `json:"groupNameSelector,omitempty" tf:"-"`
 
 	// The name of user.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.User
@@ -36,11 +35,11 @@ type UserGroupAttachmentInitParameters struct {
 
 	// Reference to a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameRef *v1.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
+	UserNameRef *v2.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
 
 	// Selector for a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameSelector *v1.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
+	UserNameSelector *v2.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
 }
 
 type UserGroupAttachmentObservation struct {
@@ -65,11 +64,11 @@ type UserGroupAttachmentParameters struct {
 
 	// Reference to a Group in ram to populate groupName.
 	// +kubebuilder:validation:Optional
-	GroupNameRef *v1.NamespacedReference `json:"groupNameRef,omitempty" tf:"-"`
+	GroupNameRef *v2.NamespacedReference `json:"groupNameRef,omitempty" tf:"-"`
 
 	// Selector for a Group in ram to populate groupName.
 	// +kubebuilder:validation:Optional
-	GroupNameSelector *v1.NamespacedSelector `json:"groupNameSelector,omitempty" tf:"-"`
+	GroupNameSelector *v2.NamespacedSelector `json:"groupNameSelector,omitempty" tf:"-"`
 
 	// The name of user.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.User
@@ -79,11 +78,11 @@ type UserGroupAttachmentParameters struct {
 
 	// Reference to a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameRef *v1.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
+	UserNameRef *v2.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
 
 	// Selector for a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameSelector *v1.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
+	UserNameSelector *v2.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
 }
 
 // UserGroupAttachmentSpec defines the desired state of UserGroupAttachment
@@ -105,8 +104,8 @@ type UserGroupAttachmentSpec struct {
 
 // UserGroupAttachmentStatus defines the observed state of UserGroupAttachment.
 type UserGroupAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        UserGroupAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               UserGroupAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImageSharePermissionInitParameters struct {
@@ -25,11 +24,11 @@ type ImageSharePermissionInitParameters struct {
 
 	// Reference to a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 }
 
 type ImageSharePermissionObservation struct {
@@ -57,11 +56,11 @@ type ImageSharePermissionParameters struct {
 
 	// Reference to a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -88,8 +87,8 @@ type ImageSharePermissionSpec struct {
 
 // ImageSharePermissionStatus defines the observed state of ImageSharePermission.
 type ImageSharePermissionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImageSharePermissionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImageSharePermissionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

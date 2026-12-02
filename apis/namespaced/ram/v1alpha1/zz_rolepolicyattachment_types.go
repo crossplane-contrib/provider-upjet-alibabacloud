@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RolePolicyAttachmentInitParameters struct {
@@ -23,11 +22,11 @@ type RolePolicyAttachmentInitParameters struct {
 
 	// Reference to a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameRef *v1.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
+	PolicyNameRef *v2.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameSelector *v1.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
+	PolicyNameSelector *v2.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
 
 	// Policy type.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Policy
@@ -36,11 +35,11 @@ type RolePolicyAttachmentInitParameters struct {
 
 	// Reference to a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeRef *v1.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
+	PolicyTypeRef *v2.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeSelector *v1.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
+	PolicyTypeSelector *v2.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
 
 	// The RAM role name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Role
@@ -49,11 +48,11 @@ type RolePolicyAttachmentInitParameters struct {
 
 	// Reference to a Role in ram to populate roleName.
 	// +kubebuilder:validation:Optional
-	RoleNameRef *v1.NamespacedReference `json:"roleNameRef,omitempty" tf:"-"`
+	RoleNameRef *v2.NamespacedReference `json:"roleNameRef,omitempty" tf:"-"`
 
 	// Selector for a Role in ram to populate roleName.
 	// +kubebuilder:validation:Optional
-	RoleNameSelector *v1.NamespacedSelector `json:"roleNameSelector,omitempty" tf:"-"`
+	RoleNameSelector *v2.NamespacedSelector `json:"roleNameSelector,omitempty" tf:"-"`
 }
 
 type RolePolicyAttachmentObservation struct {
@@ -81,11 +80,11 @@ type RolePolicyAttachmentParameters struct {
 
 	// Reference to a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameRef *v1.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
+	PolicyNameRef *v2.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameSelector *v1.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
+	PolicyNameSelector *v2.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
 
 	// Policy type.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Policy
@@ -95,11 +94,11 @@ type RolePolicyAttachmentParameters struct {
 
 	// Reference to a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeRef *v1.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
+	PolicyTypeRef *v2.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeSelector *v1.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
+	PolicyTypeSelector *v2.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
 
 	// The RAM role name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Role
@@ -109,11 +108,11 @@ type RolePolicyAttachmentParameters struct {
 
 	// Reference to a Role in ram to populate roleName.
 	// +kubebuilder:validation:Optional
-	RoleNameRef *v1.NamespacedReference `json:"roleNameRef,omitempty" tf:"-"`
+	RoleNameRef *v2.NamespacedReference `json:"roleNameRef,omitempty" tf:"-"`
 
 	// Selector for a Role in ram to populate roleName.
 	// +kubebuilder:validation:Optional
-	RoleNameSelector *v1.NamespacedSelector `json:"roleNameSelector,omitempty" tf:"-"`
+	RoleNameSelector *v2.NamespacedSelector `json:"roleNameSelector,omitempty" tf:"-"`
 }
 
 // RolePolicyAttachmentSpec defines the desired state of RolePolicyAttachment
@@ -135,8 +134,8 @@ type RolePolicyAttachmentSpec struct {
 
 // RolePolicyAttachmentStatus defines the observed state of RolePolicyAttachment.
 type RolePolicyAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RolePolicyAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RolePolicyAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

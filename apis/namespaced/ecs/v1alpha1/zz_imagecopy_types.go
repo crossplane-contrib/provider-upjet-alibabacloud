@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImageCopyInitParameters struct {
@@ -37,11 +36,11 @@ type ImageCopyInitParameters struct {
 
 	// Reference to a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDRef *v1.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
+	KMSKeyIDRef *v2.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDSelector *v1.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
+	KMSKeyIDSelector *v2.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
 
 	// The source image ID.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Image
@@ -49,11 +48,11 @@ type ImageCopyInitParameters struct {
 
 	// Reference to a Image in ecs to populate sourceImageId.
 	// +kubebuilder:validation:Optional
-	SourceImageIDRef *v1.NamespacedReference `json:"sourceImageIdRef,omitempty" tf:"-"`
+	SourceImageIDRef *v2.NamespacedReference `json:"sourceImageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate sourceImageId.
 	// +kubebuilder:validation:Optional
-	SourceImageIDSelector *v1.NamespacedSelector `json:"sourceImageIdSelector,omitempty" tf:"-"`
+	SourceImageIDSelector *v2.NamespacedSelector `json:"sourceImageIdSelector,omitempty" tf:"-"`
 
 	// The ID of the region to which the source custom image belongs. You can call DescribeRegions to view the latest regions of Alibaba Cloud.
 	SourceRegionID *string `json:"sourceRegionId,omitempty" tf:"source_region_id,omitempty"`
@@ -126,11 +125,11 @@ type ImageCopyParameters struct {
 
 	// Reference to a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDRef *v1.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
+	KMSKeyIDRef *v2.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDSelector *v1.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
+	KMSKeyIDSelector *v2.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -144,11 +143,11 @@ type ImageCopyParameters struct {
 
 	// Reference to a Image in ecs to populate sourceImageId.
 	// +kubebuilder:validation:Optional
-	SourceImageIDRef *v1.NamespacedReference `json:"sourceImageIdRef,omitempty" tf:"-"`
+	SourceImageIDRef *v2.NamespacedReference `json:"sourceImageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate sourceImageId.
 	// +kubebuilder:validation:Optional
-	SourceImageIDSelector *v1.NamespacedSelector `json:"sourceImageIdSelector,omitempty" tf:"-"`
+	SourceImageIDSelector *v2.NamespacedSelector `json:"sourceImageIdSelector,omitempty" tf:"-"`
 
 	// The ID of the region to which the source custom image belongs. You can call DescribeRegions to view the latest regions of Alibaba Cloud.
 	// +kubebuilder:validation:Optional
@@ -179,8 +178,8 @@ type ImageCopySpec struct {
 
 // ImageCopyStatus defines the observed state of ImageCopy.
 type ImageCopyStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImageCopyObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImageCopyObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

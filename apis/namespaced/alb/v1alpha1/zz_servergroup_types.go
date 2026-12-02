@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ConnectionDrainConfigInitParameters struct {
@@ -237,11 +236,11 @@ type ServerGroupInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type ServerGroupObservation struct {
@@ -405,11 +404,11 @@ type ServerGroupParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type ServersInitParameters struct {
@@ -430,11 +429,11 @@ type ServersInitParameters struct {
 
 	// Reference to a Instance in ecs to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDRef *v1.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
+	ServerIDRef *v2.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in ecs to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDSelector *v1.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
+	ServerIDSelector *v2.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
 
 	// The IP address of the backend server. You can specify at most 200 servers in each call.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Instance
@@ -443,11 +442,11 @@ type ServersInitParameters struct {
 
 	// Reference to a Instance in ecs to populate serverIp.
 	// +kubebuilder:validation:Optional
-	ServerIPRef *v1.NamespacedReference `json:"serverIpRef,omitempty" tf:"-"`
+	ServerIPRef *v2.NamespacedReference `json:"serverIpRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in ecs to populate serverIp.
 	// +kubebuilder:validation:Optional
-	ServerIPSelector *v1.NamespacedSelector `json:"serverIpSelector,omitempty" tf:"-"`
+	ServerIPSelector *v2.NamespacedSelector `json:"serverIpSelector,omitempty" tf:"-"`
 
 	// The type of the backend server. You can specify at most 200 servers in each call. Default values:
 	ServerType *string `json:"serverType,omitempty" tf:"server_type,omitempty"`
@@ -508,11 +507,11 @@ type ServersParameters struct {
 
 	// Reference to a Instance in ecs to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDRef *v1.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
+	ServerIDRef *v2.NamespacedReference `json:"serverIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in ecs to populate serverId.
 	// +kubebuilder:validation:Optional
-	ServerIDSelector *v1.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
+	ServerIDSelector *v2.NamespacedSelector `json:"serverIdSelector,omitempty" tf:"-"`
 
 	// The IP address of the backend server. You can specify at most 200 servers in each call.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Instance
@@ -522,11 +521,11 @@ type ServersParameters struct {
 
 	// Reference to a Instance in ecs to populate serverIp.
 	// +kubebuilder:validation:Optional
-	ServerIPRef *v1.NamespacedReference `json:"serverIpRef,omitempty" tf:"-"`
+	ServerIPRef *v2.NamespacedReference `json:"serverIpRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in ecs to populate serverIp.
 	// +kubebuilder:validation:Optional
-	ServerIPSelector *v1.NamespacedSelector `json:"serverIpSelector,omitempty" tf:"-"`
+	ServerIPSelector *v2.NamespacedSelector `json:"serverIpSelector,omitempty" tf:"-"`
 
 	// The type of the backend server. You can specify at most 200 servers in each call. Default values:
 	// +kubebuilder:validation:Optional
@@ -663,8 +662,8 @@ type ServerGroupSpec struct {
 
 // ServerGroupStatus defines the observed state of ServerGroup.
 type ServerGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ServerGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ServerGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

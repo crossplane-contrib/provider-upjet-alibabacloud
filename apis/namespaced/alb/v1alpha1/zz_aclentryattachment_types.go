@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AclEntryAttachmentInitParameters struct {
@@ -22,11 +21,11 @@ type AclEntryAttachmentInitParameters struct {
 
 	// Reference to a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDRef *v1.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
+	ACLIDRef *v2.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
 
 	// Selector for a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDSelector *v1.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
+	ACLIDSelector *v2.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
 
 	// The description of the entry. Only valid when entry is set. The description must be 1 to 256 characters in length.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -68,11 +67,11 @@ type AclEntryAttachmentParameters struct {
 
 	// Reference to a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDRef *v1.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
+	ACLIDRef *v2.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
 
 	// Selector for a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDSelector *v1.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
+	ACLIDSelector *v2.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
 
 	// The description of the entry. Only valid when entry is set. The description must be 1 to 256 characters in length.
 	// +kubebuilder:validation:Optional
@@ -143,8 +142,8 @@ type AclEntryAttachmentSpec struct {
 
 // AclEntryAttachmentStatus defines the observed state of AclEntryAttachment.
 type AclEntryAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AclEntryAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AclEntryAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

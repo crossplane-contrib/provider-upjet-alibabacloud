@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImageImportDiskDeviceMappingInitParameters struct {
@@ -32,11 +31,11 @@ type ImageImportDiskDeviceMappingInitParameters struct {
 
 	// Reference to a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketRef *v1.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
+	OssBucketRef *v2.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketSelector *v1.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
+	OssBucketSelector *v2.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
 
 	// The name (key) of the object that the uploaded image is stored as in the OSS bucket.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.BucketObject
@@ -45,11 +44,11 @@ type ImageImportDiskDeviceMappingInitParameters struct {
 
 	// Reference to a BucketObject in oss to populate ossObject.
 	// +kubebuilder:validation:Optional
-	OssObjectRef *v1.NamespacedReference `json:"ossObjectRef,omitempty" tf:"-"`
+	OssObjectRef *v2.NamespacedReference `json:"ossObjectRef,omitempty" tf:"-"`
 
 	// Selector for a BucketObject in oss to populate ossObject.
 	// +kubebuilder:validation:Optional
-	OssObjectSelector *v1.NamespacedSelector `json:"ossObjectSelector,omitempty" tf:"-"`
+	OssObjectSelector *v2.NamespacedSelector `json:"ossObjectSelector,omitempty" tf:"-"`
 }
 
 type ImageImportDiskDeviceMappingObservation struct {
@@ -92,11 +91,11 @@ type ImageImportDiskDeviceMappingParameters struct {
 
 	// Reference to a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketRef *v1.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
+	OssBucketRef *v2.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketSelector *v1.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
+	OssBucketSelector *v2.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
 
 	// The name (key) of the object that the uploaded image is stored as in the OSS bucket.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.BucketObject
@@ -106,11 +105,11 @@ type ImageImportDiskDeviceMappingParameters struct {
 
 	// Reference to a BucketObject in oss to populate ossObject.
 	// +kubebuilder:validation:Optional
-	OssObjectRef *v1.NamespacedReference `json:"ossObjectRef,omitempty" tf:"-"`
+	OssObjectRef *v2.NamespacedReference `json:"ossObjectRef,omitempty" tf:"-"`
 
 	// Selector for a BucketObject in oss to populate ossObject.
 	// +kubebuilder:validation:Optional
-	OssObjectSelector *v1.NamespacedSelector `json:"ossObjectSelector,omitempty" tf:"-"`
+	OssObjectSelector *v2.NamespacedSelector `json:"ossObjectSelector,omitempty" tf:"-"`
 }
 
 type ImageImportFeaturesInitParameters struct {
@@ -257,8 +256,8 @@ type ImageImportSpec struct {
 
 // ImageImportStatus defines the observed state of ImageImport.
 type ImageImportStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImageImportObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImageImportObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

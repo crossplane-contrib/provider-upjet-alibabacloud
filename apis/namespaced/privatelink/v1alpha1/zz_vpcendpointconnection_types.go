@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VpcEndpointConnectionInitParameters struct {
@@ -28,11 +27,11 @@ type VpcEndpointConnectionInitParameters struct {
 
 	// Reference to a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDRef *v1.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
+	EndpointIDRef *v2.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDSelector *v1.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
+	EndpointIDSelector *v2.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
 
 	// The endpoint service ID.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/privatelink/v1alpha1.VPCEndpointService
@@ -40,11 +39,11 @@ type VpcEndpointConnectionInitParameters struct {
 
 	// Reference to a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The traffic control mode of the endpoint connection. Valid values: Scalability and BandwidthLimit. When the value is BandwidthLimit, the bandwidth parameter takes effect and specifies the bandwidth upper limit. When the value is Scalability, the bandwidth is auto-elastic and the bandwidth parameter is ignored.
 	TrafficControlMode *string `json:"trafficControlMode,omitempty" tf:"traffic_control_mode,omitempty"`
@@ -94,11 +93,11 @@ type VpcEndpointConnectionParameters struct {
 
 	// Reference to a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDRef *v1.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
+	EndpointIDRef *v2.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDSelector *v1.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
+	EndpointIDSelector *v2.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -112,11 +111,11 @@ type VpcEndpointConnectionParameters struct {
 
 	// Reference to a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The traffic control mode of the endpoint connection. Valid values: Scalability and BandwidthLimit. When the value is BandwidthLimit, the bandwidth parameter takes effect and specifies the bandwidth upper limit. When the value is Scalability, the bandwidth is auto-elastic and the bandwidth parameter is ignored.
 	// +kubebuilder:validation:Optional
@@ -142,8 +141,8 @@ type VpcEndpointConnectionSpec struct {
 
 // VpcEndpointConnectionStatus defines the observed state of VpcEndpointConnection.
 type VpcEndpointConnectionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VpcEndpointConnectionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VpcEndpointConnectionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

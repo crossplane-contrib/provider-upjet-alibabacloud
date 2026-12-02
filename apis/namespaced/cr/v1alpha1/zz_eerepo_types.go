@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type EeRepoInitParameters struct {
@@ -26,11 +25,11 @@ type EeRepoInitParameters struct {
 
 	// Reference to a EeInstance in cr to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a EeInstance in cr to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The name of the image repository.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -42,11 +41,11 @@ type EeRepoInitParameters struct {
 
 	// Reference to a EeNamespace in cr to populate namespace.
 	// +kubebuilder:validation:Optional
-	NamespaceRef *v1.NamespacedReference `json:"namespaceRef,omitempty" tf:"-"`
+	NamespaceRef *v2.NamespacedReference `json:"namespaceRef,omitempty" tf:"-"`
 
 	// Selector for a EeNamespace in cr to populate namespace.
 	// +kubebuilder:validation:Optional
-	NamespaceSelector *v1.NamespacedSelector `json:"namespaceSelector,omitempty" tf:"-"`
+	NamespaceSelector *v2.NamespacedSelector `json:"namespaceSelector,omitempty" tf:"-"`
 
 	// The type of the repository. Valid values:
 	RepoType *string `json:"repoType,omitempty" tf:"repo_type,omitempty"`
@@ -102,11 +101,11 @@ type EeRepoParameters struct {
 
 	// Reference to a EeInstance in cr to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a EeInstance in cr to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The name of the image repository.
 	// +kubebuilder:validation:Optional
@@ -120,11 +119,11 @@ type EeRepoParameters struct {
 
 	// Reference to a EeNamespace in cr to populate namespace.
 	// +kubebuilder:validation:Optional
-	NamespaceRef *v1.NamespacedReference `json:"namespaceRef,omitempty" tf:"-"`
+	NamespaceRef *v2.NamespacedReference `json:"namespaceRef,omitempty" tf:"-"`
 
 	// Selector for a EeNamespace in cr to populate namespace.
 	// +kubebuilder:validation:Optional
-	NamespaceSelector *v1.NamespacedSelector `json:"namespaceSelector,omitempty" tf:"-"`
+	NamespaceSelector *v2.NamespacedSelector `json:"namespaceSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -163,8 +162,8 @@ type EeRepoSpec struct {
 
 // EeRepoStatus defines the observed state of EeRepo.
 type EeRepoStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EeRepoObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EeRepoObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

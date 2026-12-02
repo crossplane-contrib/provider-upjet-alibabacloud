@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DiskAttachmentInitParameters struct {
@@ -28,11 +27,11 @@ type DiskAttachmentInitParameters struct {
 
 	// Reference to a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// ID of the Instance to attach to.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Instance
@@ -40,11 +39,11 @@ type DiskAttachmentInitParameters struct {
 
 	// Reference to a Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The name of key pair
 	KeyPairName *string `json:"keyPairName,omitempty" tf:"key_pair_name,omitempty"`
@@ -97,11 +96,11 @@ type DiskAttachmentParameters struct {
 
 	// Reference to a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// ID of the Instance to attach to.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Instance
@@ -110,11 +109,11 @@ type DiskAttachmentParameters struct {
 
 	// Reference to a Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in ecs to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The name of key pair
 	// +kubebuilder:validation:Optional
@@ -149,8 +148,8 @@ type DiskAttachmentSpec struct {
 
 // DiskAttachmentStatus defines the observed state of DiskAttachment.
 type DiskAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DiskAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DiskAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImagePipelineExecutionInitParameters struct {
@@ -22,11 +21,11 @@ type ImagePipelineExecutionInitParameters struct {
 
 	// Reference to a ImagePipeline in ecs to populate imagePipelineId.
 	// +kubebuilder:validation:Optional
-	ImagePipelineIDRef *v1.NamespacedReference `json:"imagePipelineIdRef,omitempty" tf:"-"`
+	ImagePipelineIDRef *v2.NamespacedReference `json:"imagePipelineIdRef,omitempty" tf:"-"`
 
 	// Selector for a ImagePipeline in ecs to populate imagePipelineId.
 	// +kubebuilder:validation:Optional
-	ImagePipelineIDSelector *v1.NamespacedSelector `json:"imagePipelineIdSelector,omitempty" tf:"-"`
+	ImagePipelineIDSelector *v2.NamespacedSelector `json:"imagePipelineIdSelector,omitempty" tf:"-"`
 
 	// The status of the image build task. Valid values:
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
@@ -56,11 +55,11 @@ type ImagePipelineExecutionParameters struct {
 
 	// Reference to a ImagePipeline in ecs to populate imagePipelineId.
 	// +kubebuilder:validation:Optional
-	ImagePipelineIDRef *v1.NamespacedReference `json:"imagePipelineIdRef,omitempty" tf:"-"`
+	ImagePipelineIDRef *v2.NamespacedReference `json:"imagePipelineIdRef,omitempty" tf:"-"`
 
 	// Selector for a ImagePipeline in ecs to populate imagePipelineId.
 	// +kubebuilder:validation:Optional
-	ImagePipelineIDSelector *v1.NamespacedSelector `json:"imagePipelineIdSelector,omitempty" tf:"-"`
+	ImagePipelineIDSelector *v2.NamespacedSelector `json:"imagePipelineIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -91,8 +90,8 @@ type ImagePipelineExecutionSpec struct {
 
 // ImagePipelineExecutionStatus defines the observed state of ImagePipelineExecution.
 type ImagePipelineExecutionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImagePipelineExecutionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImagePipelineExecutionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SaslACLInitParameters struct {
@@ -32,11 +31,11 @@ type SaslACLInitParameters struct {
 
 	// Reference to a Topic in alikafka to populate aclResourceName.
 	// +kubebuilder:validation:Optional
-	ACLResourceNameRef *v1.NamespacedReference `json:"aclResourceNameRef,omitempty" tf:"-"`
+	ACLResourceNameRef *v2.NamespacedReference `json:"aclResourceNameRef,omitempty" tf:"-"`
 
 	// Selector for a Topic in alikafka to populate aclResourceName.
 	// +kubebuilder:validation:Optional
-	ACLResourceNameSelector *v1.NamespacedSelector `json:"aclResourceNameSelector,omitempty" tf:"-"`
+	ACLResourceNameSelector *v2.NamespacedSelector `json:"aclResourceNameSelector,omitempty" tf:"-"`
 
 	// Match the pattern. Valid values:
 	ACLResourcePatternType *string `json:"aclResourcePatternType,omitempty" tf:"acl_resource_pattern_type,omitempty"`
@@ -54,11 +53,11 @@ type SaslACLInitParameters struct {
 
 	// Reference to a Instance in alikafka to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in alikafka to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The user name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/alikafka/v1alpha1.SaslUser
@@ -67,11 +66,11 @@ type SaslACLInitParameters struct {
 
 	// Reference to a SaslUser in alikafka to populate username.
 	// +kubebuilder:validation:Optional
-	UsernameRef *v1.NamespacedReference `json:"usernameRef,omitempty" tf:"-"`
+	UsernameRef *v2.NamespacedReference `json:"usernameRef,omitempty" tf:"-"`
 
 	// Selector for a SaslUser in alikafka to populate username.
 	// +kubebuilder:validation:Optional
-	UsernameSelector *v1.NamespacedSelector `json:"usernameSelector,omitempty" tf:"-"`
+	UsernameSelector *v2.NamespacedSelector `json:"usernameSelector,omitempty" tf:"-"`
 }
 
 type SaslACLObservation struct {
@@ -129,11 +128,11 @@ type SaslACLParameters struct {
 
 	// Reference to a Topic in alikafka to populate aclResourceName.
 	// +kubebuilder:validation:Optional
-	ACLResourceNameRef *v1.NamespacedReference `json:"aclResourceNameRef,omitempty" tf:"-"`
+	ACLResourceNameRef *v2.NamespacedReference `json:"aclResourceNameRef,omitempty" tf:"-"`
 
 	// Selector for a Topic in alikafka to populate aclResourceName.
 	// +kubebuilder:validation:Optional
-	ACLResourceNameSelector *v1.NamespacedSelector `json:"aclResourceNameSelector,omitempty" tf:"-"`
+	ACLResourceNameSelector *v2.NamespacedSelector `json:"aclResourceNameSelector,omitempty" tf:"-"`
 
 	// Match the pattern. Valid values:
 	// +kubebuilder:validation:Optional
@@ -155,11 +154,11 @@ type SaslACLParameters struct {
 
 	// Reference to a Instance in alikafka to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in alikafka to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -174,11 +173,11 @@ type SaslACLParameters struct {
 
 	// Reference to a SaslUser in alikafka to populate username.
 	// +kubebuilder:validation:Optional
-	UsernameRef *v1.NamespacedReference `json:"usernameRef,omitempty" tf:"-"`
+	UsernameRef *v2.NamespacedReference `json:"usernameRef,omitempty" tf:"-"`
 
 	// Selector for a SaslUser in alikafka to populate username.
 	// +kubebuilder:validation:Optional
-	UsernameSelector *v1.NamespacedSelector `json:"usernameSelector,omitempty" tf:"-"`
+	UsernameSelector *v2.NamespacedSelector `json:"usernameSelector,omitempty" tf:"-"`
 }
 
 // SaslACLSpec defines the desired state of SaslACL
@@ -200,8 +199,8 @@ type SaslACLSpec struct {
 
 // SaslACLStatus defines the observed state of SaslACL.
 type SaslACLStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SaslACLObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SaslACLObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

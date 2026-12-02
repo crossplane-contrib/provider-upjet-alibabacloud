@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AuditLogConfigInitParameters struct {
@@ -442,11 +441,11 @@ type ManagedKubernetesInitParameters struct {
 
 	// References to Vswitch in vpc to populate podVswitchIds.
 	// +kubebuilder:validation:Optional
-	PodVswitchIdsRefs []v1.NamespacedReference `json:"podVswitchIdsRefs,omitempty" tf:"-"`
+	PodVswitchIdsRefs []v2.NamespacedReference `json:"podVswitchIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Vswitch in vpc to populate podVswitchIds.
 	// +kubebuilder:validation:Optional
-	PodVswitchIdsSelector *v1.NamespacedSelector `json:"podVswitchIdsSelector,omitempty" tf:"-"`
+	PodVswitchIdsSelector *v2.NamespacedSelector `json:"podVswitchIdsSelector,omitempty" tf:"-"`
 
 	// The profile of cluster. Valid values:
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
@@ -466,11 +465,11 @@ type ManagedKubernetesInitParameters struct {
 
 	// Reference to a SecurityGroup in ecs to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in ecs to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// The issuer of the Service Account token for Service Account Token Volume Projection, corresponds to the iss field in the token payload. Set this to "https://kubernetes.default.svc" to enable the Token Volume Projection feature (requires specifying api_audiences as well). From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
 	ServiceAccountIssuer *string `json:"serviceAccountIssuer,omitempty" tf:"service_account_issuer,omitempty"`
@@ -506,11 +505,11 @@ type ManagedKubernetesInitParameters struct {
 
 	// References to Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIdsRefs []v1.NamespacedReference `json:"vswitchIdsRefs,omitempty" tf:"-"`
+	VswitchIdsRefs []v2.NamespacedReference `json:"vswitchIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIdsSelector *v1.NamespacedSelector `json:"vswitchIdsSelector,omitempty" tf:"-"`
+	VswitchIdsSelector *v2.NamespacedSelector `json:"vswitchIdsSelector,omitempty" tf:"-"`
 
 	// The vSwitches used by control plane. Modification after creation will not take effect. Please use vswitch_ids to managed control plane vSwitches, which supports modifying control plane vSwitches.
 	WorkerVswitchIds []*string `json:"workerVswitchIds,omitempty" tf:"worker_vswitch_ids,omitempty"`
@@ -817,11 +816,11 @@ type ManagedKubernetesParameters struct {
 
 	// References to Vswitch in vpc to populate podVswitchIds.
 	// +kubebuilder:validation:Optional
-	PodVswitchIdsRefs []v1.NamespacedReference `json:"podVswitchIdsRefs,omitempty" tf:"-"`
+	PodVswitchIdsRefs []v2.NamespacedReference `json:"podVswitchIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Vswitch in vpc to populate podVswitchIds.
 	// +kubebuilder:validation:Optional
-	PodVswitchIdsSelector *v1.NamespacedSelector `json:"podVswitchIdsSelector,omitempty" tf:"-"`
+	PodVswitchIdsSelector *v2.NamespacedSelector `json:"podVswitchIdsSelector,omitempty" tf:"-"`
 
 	// The profile of cluster. Valid values:
 	// +kubebuilder:validation:Optional
@@ -851,11 +850,11 @@ type ManagedKubernetesParameters struct {
 
 	// Reference to a SecurityGroup in ecs to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in ecs to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// The issuer of the Service Account token for Service Account Token Volume Projection, corresponds to the iss field in the token payload. Set this to "https://kubernetes.default.svc" to enable the Token Volume Projection feature (requires specifying api_audiences as well). From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
 	// +kubebuilder:validation:Optional
@@ -901,11 +900,11 @@ type ManagedKubernetesParameters struct {
 
 	// References to Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIdsRefs []v1.NamespacedReference `json:"vswitchIdsRefs,omitempty" tf:"-"`
+	VswitchIdsRefs []v2.NamespacedReference `json:"vswitchIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIdsSelector *v1.NamespacedSelector `json:"vswitchIdsSelector,omitempty" tf:"-"`
+	VswitchIdsSelector *v2.NamespacedSelector `json:"vswitchIdsSelector,omitempty" tf:"-"`
 
 	// The vSwitches used by control plane. Modification after creation will not take effect. Please use vswitch_ids to managed control plane vSwitches, which supports modifying control plane vSwitches.
 	// +kubebuilder:validation:Optional
@@ -994,8 +993,8 @@ type ManagedKubernetesSpec struct {
 
 // ManagedKubernetesStatus defines the observed state of ManagedKubernetes.
 type ManagedKubernetesStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ManagedKubernetesObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ManagedKubernetesObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

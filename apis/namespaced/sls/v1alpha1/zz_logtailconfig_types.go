@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LogtailConfigInitParameters struct {
@@ -32,11 +31,11 @@ type LogtailConfigInitParameters struct {
 
 	// Reference to a Store in sls to populate logstore.
 	// +kubebuilder:validation:Optional
-	LogstoreRef *v1.NamespacedReference `json:"logstoreRef,omitempty" tf:"-"`
+	LogstoreRef *v2.NamespacedReference `json:"logstoreRef,omitempty" tf:"-"`
 
 	// Selector for a Store in sls to populate logstore.
 	// +kubebuilder:validation:Optional
-	LogstoreSelector *v1.NamespacedSelector `json:"logstoreSelector,omitempty" tf:"-"`
+	LogstoreSelector *v2.NamespacedSelector `json:"logstoreSelector,omitempty" tf:"-"`
 
 	// The Logtail configuration name, which is unique in the same project.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -51,11 +50,11 @@ type LogtailConfigInitParameters struct {
 
 	// Reference to a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectRef *v1.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
+	ProjectRef *v2.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
 
 	// Selector for a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectSelector *v1.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
+	ProjectSelector *v2.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
 }
 
 type LogtailConfigObservation struct {
@@ -110,11 +109,11 @@ type LogtailConfigParameters struct {
 
 	// Reference to a Store in sls to populate logstore.
 	// +kubebuilder:validation:Optional
-	LogstoreRef *v1.NamespacedReference `json:"logstoreRef,omitempty" tf:"-"`
+	LogstoreRef *v2.NamespacedReference `json:"logstoreRef,omitempty" tf:"-"`
 
 	// Selector for a Store in sls to populate logstore.
 	// +kubebuilder:validation:Optional
-	LogstoreSelector *v1.NamespacedSelector `json:"logstoreSelector,omitempty" tf:"-"`
+	LogstoreSelector *v2.NamespacedSelector `json:"logstoreSelector,omitempty" tf:"-"`
 
 	// The Logtail configuration name, which is unique in the same project.
 	// +kubebuilder:validation:Optional
@@ -132,11 +131,11 @@ type LogtailConfigParameters struct {
 
 	// Reference to a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectRef *v1.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
+	ProjectRef *v2.NamespacedReference `json:"projectRef,omitempty" tf:"-"`
 
 	// Selector for a Project in sls to populate project.
 	// +kubebuilder:validation:Optional
-	ProjectSelector *v1.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
+	ProjectSelector *v2.NamespacedSelector `json:"projectSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -163,8 +162,8 @@ type LogtailConfigSpec struct {
 
 // LogtailConfigStatus defines the observed state of LogtailConfig.
 type LogtailConfigStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LogtailConfigObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LogtailConfigObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

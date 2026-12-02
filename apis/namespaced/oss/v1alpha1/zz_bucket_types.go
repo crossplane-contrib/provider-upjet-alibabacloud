@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AbortMultipartUploadInitParameters struct {
@@ -515,11 +514,11 @@ type LoggingInitParameters struct {
 
 	// Reference to a Bucket in oss to populate targetBucket.
 	// +kubebuilder:validation:Optional
-	TargetBucketRef *v1.NamespacedReference `json:"targetBucketRef,omitempty" tf:"-"`
+	TargetBucketRef *v2.NamespacedReference `json:"targetBucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate targetBucket.
 	// +kubebuilder:validation:Optional
-	TargetBucketSelector *v1.NamespacedSelector `json:"targetBucketSelector,omitempty" tf:"-"`
+	TargetBucketSelector *v2.NamespacedSelector `json:"targetBucketSelector,omitempty" tf:"-"`
 
 	// To specify a key prefix for log objects.
 	TargetPrefix *string `json:"targetPrefix,omitempty" tf:"target_prefix,omitempty"`
@@ -544,11 +543,11 @@ type LoggingParameters struct {
 
 	// Reference to a Bucket in oss to populate targetBucket.
 	// +kubebuilder:validation:Optional
-	TargetBucketRef *v1.NamespacedReference `json:"targetBucketRef,omitempty" tf:"-"`
+	TargetBucketRef *v2.NamespacedReference `json:"targetBucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate targetBucket.
 	// +kubebuilder:validation:Optional
-	TargetBucketSelector *v1.NamespacedSelector `json:"targetBucketSelector,omitempty" tf:"-"`
+	TargetBucketSelector *v2.NamespacedSelector `json:"targetBucketSelector,omitempty" tf:"-"`
 
 	// To specify a key prefix for log objects.
 	// +kubebuilder:validation:Optional
@@ -667,11 +666,11 @@ type ServerSideEncryptionRuleInitParameters struct {
 
 	// Reference to a Key in kms to populate kmsMasterKeyId.
 	// +kubebuilder:validation:Optional
-	KMSMasterKeyIDRef *v1.NamespacedReference `json:"kmsMasterKeyIdRef,omitempty" tf:"-"`
+	KMSMasterKeyIDRef *v2.NamespacedReference `json:"kmsMasterKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsMasterKeyId.
 	// +kubebuilder:validation:Optional
-	KMSMasterKeyIDSelector *v1.NamespacedSelector `json:"kmsMasterKeyIdSelector,omitempty" tf:"-"`
+	KMSMasterKeyIDSelector *v2.NamespacedSelector `json:"kmsMasterKeyIdSelector,omitempty" tf:"-"`
 
 	// The server-side encryption algorithm to use. Possible values: AES256 and KMS.
 	SseAlgorithm *string `json:"sseAlgorithm,omitempty" tf:"sse_algorithm,omitempty"`
@@ -703,11 +702,11 @@ type ServerSideEncryptionRuleParameters struct {
 
 	// Reference to a Key in kms to populate kmsMasterKeyId.
 	// +kubebuilder:validation:Optional
-	KMSMasterKeyIDRef *v1.NamespacedReference `json:"kmsMasterKeyIdRef,omitempty" tf:"-"`
+	KMSMasterKeyIDRef *v2.NamespacedReference `json:"kmsMasterKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsMasterKeyId.
 	// +kubebuilder:validation:Optional
-	KMSMasterKeyIDSelector *v1.NamespacedSelector `json:"kmsMasterKeyIdSelector,omitempty" tf:"-"`
+	KMSMasterKeyIDSelector *v2.NamespacedSelector `json:"kmsMasterKeyIdSelector,omitempty" tf:"-"`
 
 	// The server-side encryption algorithm to use. Possible values: AES256 and KMS.
 	// +kubebuilder:validation:Optional
@@ -891,8 +890,8 @@ type BucketSpec struct {
 
 // BucketStatus defines the observed state of Bucket.
 type BucketStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BucketObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BucketObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

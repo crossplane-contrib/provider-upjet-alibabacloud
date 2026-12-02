@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VpcEndpointZoneInitParameters struct {
@@ -25,11 +24,11 @@ type VpcEndpointZoneInitParameters struct {
 
 	// Reference to a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDRef *v1.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
+	EndpointIDRef *v2.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDSelector *v1.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
+	EndpointIDSelector *v2.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
 
 	// The IP address of the endpoint ENI.
 	EniIP *string `json:"eniIp,omitempty" tf:"eni_ip,omitempty"`
@@ -40,11 +39,11 @@ type VpcEndpointZoneInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// The zone ID.
 	ZoneID *string `json:"zoneId,omitempty" tf:"zone_id,omitempty"`
@@ -90,11 +89,11 @@ type VpcEndpointZoneParameters struct {
 
 	// Reference to a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDRef *v1.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
+	EndpointIDRef *v2.NamespacedReference `json:"endpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a VpcEndpoint in privatelink to populate endpointId.
 	// +kubebuilder:validation:Optional
-	EndpointIDSelector *v1.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
+	EndpointIDSelector *v2.NamespacedSelector `json:"endpointIdSelector,omitempty" tf:"-"`
 
 	// The IP address of the endpoint ENI.
 	// +kubebuilder:validation:Optional
@@ -112,11 +111,11 @@ type VpcEndpointZoneParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// The zone ID.
 	// +kubebuilder:validation:Optional
@@ -142,8 +141,8 @@ type VpcEndpointZoneSpec struct {
 
 // VpcEndpointZoneStatus defines the observed state of VpcEndpointZone.
 type VpcEndpointZoneStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VpcEndpointZoneObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VpcEndpointZoneObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

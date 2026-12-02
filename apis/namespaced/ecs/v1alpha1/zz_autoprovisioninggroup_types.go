@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AutoProvisioningGroupInitParameters struct {
@@ -40,11 +39,11 @@ type AutoProvisioningGroupInitParameters struct {
 
 	// Reference to a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDRef *v1.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
+	LaunchTemplateIDRef *v2.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
 
 	// Selector for a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDSelector *v1.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
+	LaunchTemplateIDSelector *v2.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
 
 	// The version of the instance launch template associated with the auto provisioning group.
 	LaunchTemplateVersion *string `json:"launchTemplateVersion,omitempty" tf:"launch_template_version,omitempty"`
@@ -185,11 +184,11 @@ type AutoProvisioningGroupParameters struct {
 
 	// Reference to a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDRef *v1.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
+	LaunchTemplateIDRef *v2.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
 
 	// Selector for a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDSelector *v1.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
+	LaunchTemplateIDSelector *v2.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
 
 	// The version of the instance launch template associated with the auto provisioning group.
 	// +kubebuilder:validation:Optional
@@ -267,11 +266,11 @@ type LaunchTemplateConfigInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// The weight of the instance type specified in the Nth extended configurations of the launch template.
 	WeightedCapacity *string `json:"weightedCapacity,omitempty" tf:"weighted_capacity,omitempty"`
@@ -317,11 +316,11 @@ type LaunchTemplateConfigParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// The weight of the instance type specified in the Nth extended configurations of the launch template.
 	// +kubebuilder:validation:Optional
@@ -347,8 +346,8 @@ type AutoProvisioningGroupSpec struct {
 
 // AutoProvisioningGroupStatus defines the observed state of AutoProvisioningGroup.
 type AutoProvisioningGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AutoProvisioningGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AutoProvisioningGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

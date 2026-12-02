@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BucketReplicationInitParameters struct {
@@ -25,11 +24,11 @@ type BucketReplicationInitParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// Specifies the destination for the rule. See destination below.
 	Destination []DestinationInitParameters `json:"destination,omitempty" tf:"destination,omitempty"`
@@ -59,11 +58,11 @@ type BucketReplicationInitParameters struct {
 
 	// Reference to a Role in ram to populate syncRole.
 	// +kubebuilder:validation:Optional
-	SyncRoleRef *v1.NamespacedReference `json:"syncRoleRef,omitempty" tf:"-"`
+	SyncRoleRef *v2.NamespacedReference `json:"syncRoleRef,omitempty" tf:"-"`
 
 	// Selector for a Role in ram to populate syncRole.
 	// +kubebuilder:validation:Optional
-	SyncRoleSelector *v1.NamespacedSelector `json:"syncRoleSelector,omitempty" tf:"-"`
+	SyncRoleSelector *v2.NamespacedSelector `json:"syncRoleSelector,omitempty" tf:"-"`
 }
 
 type BucketReplicationObservation struct {
@@ -121,11 +120,11 @@ type BucketReplicationParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// Specifies the destination for the rule. See destination below.
 	// +kubebuilder:validation:Optional
@@ -168,11 +167,11 @@ type BucketReplicationParameters struct {
 
 	// Reference to a Role in ram to populate syncRole.
 	// +kubebuilder:validation:Optional
-	SyncRoleRef *v1.NamespacedReference `json:"syncRoleRef,omitempty" tf:"-"`
+	SyncRoleRef *v2.NamespacedReference `json:"syncRoleRef,omitempty" tf:"-"`
 
 	// Selector for a Role in ram to populate syncRole.
 	// +kubebuilder:validation:Optional
-	SyncRoleSelector *v1.NamespacedSelector `json:"syncRoleSelector,omitempty" tf:"-"`
+	SyncRoleSelector *v2.NamespacedSelector `json:"syncRoleSelector,omitempty" tf:"-"`
 }
 
 type DestinationInitParameters struct {
@@ -183,11 +182,11 @@ type DestinationInitParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// The region in which the destination bucket is located.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.Bucket
@@ -196,11 +195,11 @@ type DestinationInitParameters struct {
 
 	// Reference to a Bucket in oss to populate location.
 	// +kubebuilder:validation:Optional
-	LocationRef *v1.NamespacedReference `json:"locationRef,omitempty" tf:"-"`
+	LocationRef *v2.NamespacedReference `json:"locationRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate location.
 	// +kubebuilder:validation:Optional
-	LocationSelector *v1.NamespacedSelector `json:"locationSelector,omitempty" tf:"-"`
+	LocationSelector *v2.NamespacedSelector `json:"locationSelector,omitempty" tf:"-"`
 
 	// The link used to transfer data in data replication.. Can be internal or oss_acc. Defaults to internal.
 	TransferType *string `json:"transferType,omitempty" tf:"transfer_type,omitempty"`
@@ -227,11 +226,11 @@ type DestinationParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// The region in which the destination bucket is located.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.Bucket
@@ -241,11 +240,11 @@ type DestinationParameters struct {
 
 	// Reference to a Bucket in oss to populate location.
 	// +kubebuilder:validation:Optional
-	LocationRef *v1.NamespacedReference `json:"locationRef,omitempty" tf:"-"`
+	LocationRef *v2.NamespacedReference `json:"locationRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate location.
 	// +kubebuilder:validation:Optional
-	LocationSelector *v1.NamespacedSelector `json:"locationSelector,omitempty" tf:"-"`
+	LocationSelector *v2.NamespacedSelector `json:"locationSelector,omitempty" tf:"-"`
 
 	// The link used to transfer data in data replication.. Can be internal or oss_acc. Defaults to internal.
 	// +kubebuilder:validation:Optional
@@ -261,11 +260,11 @@ type EncryptionConfigurationInitParameters struct {
 
 	// Reference to a Key in kms to populate replicaKmsKeyId.
 	// +kubebuilder:validation:Optional
-	ReplicaKMSKeyIDRef *v1.NamespacedReference `json:"replicaKmsKeyIdRef,omitempty" tf:"-"`
+	ReplicaKMSKeyIDRef *v2.NamespacedReference `json:"replicaKmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate replicaKmsKeyId.
 	// +kubebuilder:validation:Optional
-	ReplicaKMSKeyIDSelector *v1.NamespacedSelector `json:"replicaKmsKeyIdSelector,omitempty" tf:"-"`
+	ReplicaKMSKeyIDSelector *v2.NamespacedSelector `json:"replicaKmsKeyIdSelector,omitempty" tf:"-"`
 }
 
 type EncryptionConfigurationObservation struct {
@@ -284,11 +283,11 @@ type EncryptionConfigurationParameters struct {
 
 	// Reference to a Key in kms to populate replicaKmsKeyId.
 	// +kubebuilder:validation:Optional
-	ReplicaKMSKeyIDRef *v1.NamespacedReference `json:"replicaKmsKeyIdRef,omitempty" tf:"-"`
+	ReplicaKMSKeyIDRef *v2.NamespacedReference `json:"replicaKmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate replicaKmsKeyId.
 	// +kubebuilder:validation:Optional
-	ReplicaKMSKeyIDSelector *v1.NamespacedSelector `json:"replicaKmsKeyIdSelector,omitempty" tf:"-"`
+	ReplicaKMSKeyIDSelector *v2.NamespacedSelector `json:"replicaKmsKeyIdSelector,omitempty" tf:"-"`
 }
 
 type PrefixSetInitParameters struct {
@@ -404,8 +403,8 @@ type BucketReplicationSpec struct {
 
 // BucketReplicationStatus defines the observed state of BucketReplication.
 type BucketReplicationStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BucketReplicationObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BucketReplicationObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

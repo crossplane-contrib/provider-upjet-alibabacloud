@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BucketCorsCorsRuleInitParameters struct {
@@ -93,11 +92,11 @@ type BucketCorsInitParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See cors_rule below.
 	CorsRule []BucketCorsCorsRuleInitParameters `json:"corsRule,omitempty" tf:"cors_rule,omitempty"`
@@ -130,11 +129,11 @@ type BucketCorsParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// The Cross-Origin Resource Sharing (CORS) configuration of the Bucket. See cors_rule below.
 	// +kubebuilder:validation:Optional
@@ -169,8 +168,8 @@ type BucketCorsSpec struct {
 
 // BucketCorsStatus defines the observed state of BucketCors.
 type BucketCorsStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BucketCorsObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BucketCorsObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
