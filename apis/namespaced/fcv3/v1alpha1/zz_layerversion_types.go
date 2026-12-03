@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LayerVersionCodeInitParameters struct {
@@ -25,11 +24,11 @@ type LayerVersionCodeInitParameters struct {
 
 	// Reference to a Bucket in oss to populate ossBucketName.
 	// +kubebuilder:validation:Optional
-	OssBucketNameRef *v1.NamespacedReference `json:"ossBucketNameRef,omitempty" tf:"-"`
+	OssBucketNameRef *v2.NamespacedReference `json:"ossBucketNameRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate ossBucketName.
 	// +kubebuilder:validation:Optional
-	OssBucketNameSelector *v1.NamespacedSelector `json:"ossBucketNameSelector,omitempty" tf:"-"`
+	OssBucketNameSelector *v2.NamespacedSelector `json:"ossBucketNameSelector,omitempty" tf:"-"`
 
 	// Name of the OSS Object where the user stores the Layer Code ZIP package
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.BucketObject
@@ -37,11 +36,11 @@ type LayerVersionCodeInitParameters struct {
 
 	// Reference to a BucketObject in oss to populate ossObjectName.
 	// +kubebuilder:validation:Optional
-	OssObjectNameRef *v1.NamespacedReference `json:"ossObjectNameRef,omitempty" tf:"-"`
+	OssObjectNameRef *v2.NamespacedReference `json:"ossObjectNameRef,omitempty" tf:"-"`
 
 	// Selector for a BucketObject in oss to populate ossObjectName.
 	// +kubebuilder:validation:Optional
-	OssObjectNameSelector *v1.NamespacedSelector `json:"ossObjectNameSelector,omitempty" tf:"-"`
+	OssObjectNameSelector *v2.NamespacedSelector `json:"ossObjectNameSelector,omitempty" tf:"-"`
 
 	// Base 64 encoding of Layer Code ZIP package
 	ZipFile *string `json:"zipFile,omitempty" tf:"zip_file,omitempty"`
@@ -75,11 +74,11 @@ type LayerVersionCodeParameters struct {
 
 	// Reference to a Bucket in oss to populate ossBucketName.
 	// +kubebuilder:validation:Optional
-	OssBucketNameRef *v1.NamespacedReference `json:"ossBucketNameRef,omitempty" tf:"-"`
+	OssBucketNameRef *v2.NamespacedReference `json:"ossBucketNameRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate ossBucketName.
 	// +kubebuilder:validation:Optional
-	OssBucketNameSelector *v1.NamespacedSelector `json:"ossBucketNameSelector,omitempty" tf:"-"`
+	OssBucketNameSelector *v2.NamespacedSelector `json:"ossBucketNameSelector,omitempty" tf:"-"`
 
 	// Name of the OSS Object where the user stores the Layer Code ZIP package
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.BucketObject
@@ -88,11 +87,11 @@ type LayerVersionCodeParameters struct {
 
 	// Reference to a BucketObject in oss to populate ossObjectName.
 	// +kubebuilder:validation:Optional
-	OssObjectNameRef *v1.NamespacedReference `json:"ossObjectNameRef,omitempty" tf:"-"`
+	OssObjectNameRef *v2.NamespacedReference `json:"ossObjectNameRef,omitempty" tf:"-"`
 
 	// Selector for a BucketObject in oss to populate ossObjectName.
 	// +kubebuilder:validation:Optional
-	OssObjectNameSelector *v1.NamespacedSelector `json:"ossObjectNameSelector,omitempty" tf:"-"`
+	OssObjectNameSelector *v2.NamespacedSelector `json:"ossObjectNameSelector,omitempty" tf:"-"`
 
 	// Base 64 encoding of Layer Code ZIP package
 	// +kubebuilder:validation:Optional
@@ -217,8 +216,8 @@ type LayerVersionSpec struct {
 
 // LayerVersionStatus defines the observed state of LayerVersion.
 type LayerVersionStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LayerVersionObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LayerVersionObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CookieConfigInitParameters struct {
@@ -150,11 +149,11 @@ type ForwardGroupConfigServerGroupTuplesInitParameters struct {
 
 	// Reference to a ServerGroup in alb to populate serverGroupId.
 	// +kubebuilder:validation:Optional
-	ServerGroupIDRef *v1.NamespacedReference `json:"serverGroupIdRef,omitempty" tf:"-"`
+	ServerGroupIDRef *v2.NamespacedReference `json:"serverGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServerGroup in alb to populate serverGroupId.
 	// +kubebuilder:validation:Optional
-	ServerGroupIDSelector *v1.NamespacedSelector `json:"serverGroupIdSelector,omitempty" tf:"-"`
+	ServerGroupIDSelector *v2.NamespacedSelector `json:"serverGroupIdSelector,omitempty" tf:"-"`
 
 	// The Weight of server group. Default value: 100. Valid values: 0 to 100.
 	Weight *float64 `json:"weight,omitempty" tf:"weight,omitempty"`
@@ -179,11 +178,11 @@ type ForwardGroupConfigServerGroupTuplesParameters struct {
 
 	// Reference to a ServerGroup in alb to populate serverGroupId.
 	// +kubebuilder:validation:Optional
-	ServerGroupIDRef *v1.NamespacedReference `json:"serverGroupIdRef,omitempty" tf:"-"`
+	ServerGroupIDRef *v2.NamespacedReference `json:"serverGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServerGroup in alb to populate serverGroupId.
 	// +kubebuilder:validation:Optional
-	ServerGroupIDSelector *v1.NamespacedSelector `json:"serverGroupIdSelector,omitempty" tf:"-"`
+	ServerGroupIDSelector *v2.NamespacedSelector `json:"serverGroupIdSelector,omitempty" tf:"-"`
 
 	// The Weight of server group. Default value: 100. Valid values: 0 to 100.
 	// +kubebuilder:validation:Optional
@@ -865,11 +864,11 @@ type RuleInitParameters struct {
 
 	// Reference to a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// The priority of the rule. Valid values: 1 to 10000. A smaller value indicates a higher priority.
 	Priority *float64 `json:"priority,omitempty" tf:"priority,omitempty"`
@@ -930,11 +929,11 @@ type RuleParameters struct {
 
 	// Reference to a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// The priority of the rule. Valid values: 1 to 10000. A smaller value indicates a higher priority.
 	// +kubebuilder:validation:Optional
@@ -1115,8 +1114,8 @@ type RuleSpec struct {
 
 // RuleStatus defines the observed state of Rule.
 type RuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

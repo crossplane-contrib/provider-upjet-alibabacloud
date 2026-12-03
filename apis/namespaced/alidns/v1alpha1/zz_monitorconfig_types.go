@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type IspCityNodeInitParameters struct {
@@ -51,11 +50,11 @@ type MonitorConfigInitParameters struct {
 
 	// Reference to a AddressPool in alidns to populate addrPoolId.
 	// +kubebuilder:validation:Optional
-	AddrPoolIDRef *v1.NamespacedReference `json:"addrPoolIdRef,omitempty" tf:"-"`
+	AddrPoolIDRef *v2.NamespacedReference `json:"addrPoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a AddressPool in alidns to populate addrPoolId.
 	// +kubebuilder:validation:Optional
-	AddrPoolIDSelector *v1.NamespacedSelector `json:"addrPoolIdSelector,omitempty" tf:"-"`
+	AddrPoolIDSelector *v2.NamespacedSelector `json:"addrPoolIdSelector,omitempty" tf:"-"`
 
 	// The number of consecutive times of failed health check attempts. Valid values: 1, 2, 3.
 	EvaluationCount *float64 `json:"evaluationCount,omitempty" tf:"evaluation_count,omitempty"`
@@ -117,11 +116,11 @@ type MonitorConfigParameters struct {
 
 	// Reference to a AddressPool in alidns to populate addrPoolId.
 	// +kubebuilder:validation:Optional
-	AddrPoolIDRef *v1.NamespacedReference `json:"addrPoolIdRef,omitempty" tf:"-"`
+	AddrPoolIDRef *v2.NamespacedReference `json:"addrPoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a AddressPool in alidns to populate addrPoolId.
 	// +kubebuilder:validation:Optional
-	AddrPoolIDSelector *v1.NamespacedSelector `json:"addrPoolIdSelector,omitempty" tf:"-"`
+	AddrPoolIDSelector *v2.NamespacedSelector `json:"addrPoolIdSelector,omitempty" tf:"-"`
 
 	// The number of consecutive times of failed health check attempts. Valid values: 1, 2, 3.
 	// +kubebuilder:validation:Optional
@@ -176,8 +175,8 @@ type MonitorConfigSpec struct {
 
 // MonitorConfigStatus defines the observed state of MonitorConfig.
 type MonitorConfigStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MonitorConfigObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MonitorConfigObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

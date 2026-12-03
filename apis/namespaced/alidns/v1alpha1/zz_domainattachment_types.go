@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DomainAttachmentInitParameters struct {
@@ -24,11 +23,11 @@ type DomainAttachmentInitParameters struct {
 
 	// References to Domain in alidns to populate domainNames.
 	// +kubebuilder:validation:Optional
-	DomainNamesRefs []v1.NamespacedReference `json:"domainNamesRefs,omitempty" tf:"-"`
+	DomainNamesRefs []v2.NamespacedReference `json:"domainNamesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Domain in alidns to populate domainNames.
 	// +kubebuilder:validation:Optional
-	DomainNamesSelector *v1.NamespacedSelector `json:"domainNamesSelector,omitempty" tf:"-"`
+	DomainNamesSelector *v2.NamespacedSelector `json:"domainNamesSelector,omitempty" tf:"-"`
 
 	// The id of the DNS instance.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/alidns/v1alpha1.Instance
@@ -36,11 +35,11 @@ type DomainAttachmentInitParameters struct {
 
 	// Reference to a Instance in alidns to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in alidns to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 }
 
 type DomainAttachmentObservation struct {
@@ -67,11 +66,11 @@ type DomainAttachmentParameters struct {
 
 	// References to Domain in alidns to populate domainNames.
 	// +kubebuilder:validation:Optional
-	DomainNamesRefs []v1.NamespacedReference `json:"domainNamesRefs,omitempty" tf:"-"`
+	DomainNamesRefs []v2.NamespacedReference `json:"domainNamesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Domain in alidns to populate domainNames.
 	// +kubebuilder:validation:Optional
-	DomainNamesSelector *v1.NamespacedSelector `json:"domainNamesSelector,omitempty" tf:"-"`
+	DomainNamesSelector *v2.NamespacedSelector `json:"domainNamesSelector,omitempty" tf:"-"`
 
 	// The id of the DNS instance.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/alidns/v1alpha1.Instance
@@ -80,11 +79,11 @@ type DomainAttachmentParameters struct {
 
 	// Reference to a Instance in alidns to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in alidns to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -111,8 +110,8 @@ type DomainAttachmentSpec struct {
 
 // DomainAttachmentStatus defines the observed state of DomainAttachment.
 type DomainAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DomainAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DomainAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

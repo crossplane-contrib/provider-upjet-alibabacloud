@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type QuotaAlarmInitParameters struct {
@@ -162,8 +161,8 @@ type QuotaAlarmSpec struct {
 
 // QuotaAlarmStatus defines the observed state of QuotaAlarm.
 type QuotaAlarmStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        QuotaAlarmObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               QuotaAlarmObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type PrimaryEndpointInitParameters struct {
@@ -26,11 +25,11 @@ type PrimaryEndpointInitParameters struct {
 
 	// Reference to a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDRef *v1.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
+	DBClusterIDRef *v2.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDSelector *v1.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
+	DBClusterIDSelector *v2.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
 
 	// The name of the endpoint.
 	DBEndpointDescription *string `json:"dbEndpointDescription,omitempty" tf:"db_endpoint_description,omitempty"`
@@ -108,11 +107,11 @@ type PrimaryEndpointParameters struct {
 
 	// Reference to a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDRef *v1.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
+	DBClusterIDRef *v2.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDSelector *v1.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
+	DBClusterIDSelector *v2.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
 
 	// The name of the endpoint.
 	// +kubebuilder:validation:Optional
@@ -161,8 +160,8 @@ type PrimaryEndpointSpec struct {
 
 // PrimaryEndpointStatus defines the observed state of PrimaryEndpoint.
 type PrimaryEndpointStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PrimaryEndpointObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PrimaryEndpointObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

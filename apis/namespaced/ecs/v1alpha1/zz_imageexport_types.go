@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImageExportInitParameters struct {
@@ -22,11 +21,11 @@ type ImageExportInitParameters struct {
 
 	// Reference to a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// Save the exported OSS bucket.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.Bucket
@@ -34,11 +33,11 @@ type ImageExportInitParameters struct {
 
 	// Reference to a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketRef *v1.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
+	OssBucketRef *v2.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketSelector *v1.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
+	OssBucketSelector *v2.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
 
 	// The prefix of your OSS Object. It can be composed of numbers or letters, and the character length is 1 ~ 30.
 	OssPrefix *string `json:"ossPrefix,omitempty" tf:"oss_prefix,omitempty"`
@@ -68,11 +67,11 @@ type ImageExportParameters struct {
 
 	// Reference to a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// Save the exported OSS bucket.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/oss/v1alpha1.Bucket
@@ -81,11 +80,11 @@ type ImageExportParameters struct {
 
 	// Reference to a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketRef *v1.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
+	OssBucketRef *v2.NamespacedReference `json:"ossBucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate ossBucket.
 	// +kubebuilder:validation:Optional
-	OssBucketSelector *v1.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
+	OssBucketSelector *v2.NamespacedSelector `json:"ossBucketSelector,omitempty" tf:"-"`
 
 	// The prefix of your OSS Object. It can be composed of numbers or letters, and the character length is 1 ~ 30.
 	// +kubebuilder:validation:Optional
@@ -116,8 +115,8 @@ type ImageExportSpec struct {
 
 // ImageExportStatus defines the observed state of ImageExport.
 type ImageExportStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImageExportObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImageExportObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

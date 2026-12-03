@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CPUOptionsInitParameters struct {
@@ -93,11 +92,11 @@ type InstanceDataDisksInitParameters struct {
 
 	// Reference to a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDRef *v1.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
+	KMSKeyIDRef *v2.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDSelector *v1.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
+	KMSKeyIDSelector *v2.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
 
 	// The name of the data disk.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -195,11 +194,11 @@ type InstanceDataDisksParameters struct {
 
 	// Reference to a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDRef *v1.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
+	KMSKeyIDRef *v2.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDSelector *v1.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
+	KMSKeyIDSelector *v2.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
 
 	// The name of the data disk.
 	// +kubebuilder:validation:Optional
@@ -325,11 +324,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// The options of images. Note: The parameter is immutable after resource creation. See image_options below.
 	ImageOptions []InstanceImageOptionsInitParameters `json:"imageOptions,omitempty" tf:"image_options,omitempty"`
@@ -374,11 +373,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a KeyPair in ecs to populate keyName.
 	// +kubebuilder:validation:Optional
-	KeyNameRef *v1.NamespacedReference `json:"keyNameRef,omitempty" tf:"-"`
+	KeyNameRef *v2.NamespacedReference `json:"keyNameRef,omitempty" tf:"-"`
 
 	// Selector for a KeyPair in ecs to populate keyName.
 	// +kubebuilder:validation:Optional
-	KeyNameSelector *v1.NamespacedSelector `json:"keyNameSelector,omitempty" tf:"-"`
+	KeyNameSelector *v2.NamespacedSelector `json:"keyNameSelector,omitempty" tf:"-"`
 
 	// or launch_template_name to specify a launch template, you must specify security_groups.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.LaunchTemplate
@@ -386,11 +385,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDRef *v1.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
+	LaunchTemplateIDRef *v2.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
 
 	// Selector for a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDSelector *v1.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
+	LaunchTemplateIDSelector *v2.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
 
 	// The name of the launch template.
 	LaunchTemplateName *string `json:"launchTemplateName,omitempty" tf:"launch_template_name,omitempty"`
@@ -430,7 +429,7 @@ type InstanceInitParameters struct {
 	PasswordInherit *bool `json:"passwordInherit,omitempty" tf:"password_inherit,omitempty"`
 
 	// Password to an instance is a string of 8 to 30 characters. It must contain uppercase/lowercase letters and numerals, but cannot contain special symbols. When it is changed, the instance will reboot to make the change take effect.
-	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// The duration that you will buy the resource, in month. It is valid and required when instance_charge_type is PrePaid. Valid values:
 	Period *float64 `json:"period,omitempty" tf:"period,omitempty"`
@@ -471,11 +470,11 @@ type InstanceInitParameters struct {
 
 	// References to SecurityGroup in ecs to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupRefs []v1.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
+	SecurityGroupRefs []v2.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in ecs to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupSelector *v1.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
+	SecurityGroupSelector *v2.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
 
 	// A list of security group ids to associate with.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.SecurityGroup
@@ -557,11 +556,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the devices created by the instance at launch time.
 	// +mapType=granular
@@ -573,11 +572,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 }
 
 type InstanceNetworkInterfacesInitParameters struct {
@@ -1083,11 +1082,11 @@ type InstanceParameters struct {
 
 	// Reference to a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.NamespacedReference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a Image in ecs to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.NamespacedSelector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// The options of images. Note: The parameter is immutable after resource creation. See image_options below.
 	// +kubebuilder:validation:Optional
@@ -1144,11 +1143,11 @@ type InstanceParameters struct {
 
 	// Reference to a KeyPair in ecs to populate keyName.
 	// +kubebuilder:validation:Optional
-	KeyNameRef *v1.NamespacedReference `json:"keyNameRef,omitempty" tf:"-"`
+	KeyNameRef *v2.NamespacedReference `json:"keyNameRef,omitempty" tf:"-"`
 
 	// Selector for a KeyPair in ecs to populate keyName.
 	// +kubebuilder:validation:Optional
-	KeyNameSelector *v1.NamespacedSelector `json:"keyNameSelector,omitempty" tf:"-"`
+	KeyNameSelector *v2.NamespacedSelector `json:"keyNameSelector,omitempty" tf:"-"`
 
 	// or launch_template_name to specify a launch template, you must specify security_groups.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.LaunchTemplate
@@ -1157,11 +1156,11 @@ type InstanceParameters struct {
 
 	// Reference to a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDRef *v1.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
+	LaunchTemplateIDRef *v2.NamespacedReference `json:"launchTemplateIdRef,omitempty" tf:"-"`
 
 	// Selector for a LaunchTemplate in ecs to populate launchTemplateId.
 	// +kubebuilder:validation:Optional
-	LaunchTemplateIDSelector *v1.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
+	LaunchTemplateIDSelector *v2.NamespacedSelector `json:"launchTemplateIdSelector,omitempty" tf:"-"`
 
 	// The name of the launch template.
 	// +kubebuilder:validation:Optional
@@ -1214,7 +1213,7 @@ type InstanceParameters struct {
 
 	// Password to an instance is a string of 8 to 30 characters. It must contain uppercase/lowercase letters and numerals, but cannot contain special symbols. When it is changed, the instance will reboot to make the change take effect.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// The duration that you will buy the resource, in month. It is valid and required when instance_charge_type is PrePaid. Valid values:
 	// +kubebuilder:validation:Optional
@@ -1272,11 +1271,11 @@ type InstanceParameters struct {
 
 	// References to SecurityGroup in ecs to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupRefs []v1.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
+	SecurityGroupRefs []v2.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in ecs to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupSelector *v1.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
+	SecurityGroupSelector *v2.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
 
 	// A list of security group ids to associate with.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.SecurityGroup
@@ -1381,11 +1380,11 @@ type InstanceParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 
 	// A mapping of tags to assign to the devices created by the instance at launch time.
 	// +kubebuilder:validation:Optional
@@ -1399,11 +1398,11 @@ type InstanceParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 }
 
 type MaintenanceTimeInitParameters struct {
@@ -1454,8 +1453,8 @@ type InstanceSpec struct {
 
 // InstanceStatus defines the observed state of Instance.
 type InstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

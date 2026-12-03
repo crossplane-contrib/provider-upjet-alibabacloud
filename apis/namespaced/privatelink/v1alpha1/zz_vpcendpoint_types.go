@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VpcEndpointInitParameters struct {
@@ -49,11 +48,11 @@ type VpcEndpointInitParameters struct {
 
 	// References to SecurityGroup in ecs to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupRefs []v1.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
+	SecurityGroupRefs []v2.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in ecs to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupSelector *v1.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
+	SecurityGroupSelector *v2.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
 
 	// The ID of the endpoint service with which the endpoint is associated.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/privatelink/v1alpha1.VPCEndpointService
@@ -61,11 +60,11 @@ type VpcEndpointInitParameters struct {
 
 	// Reference to a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The name of the endpoint service with which the endpoint is associated.
 	ServiceName *string `json:"serviceName,omitempty" tf:"service_name,omitempty"`
@@ -86,11 +85,11 @@ type VpcEndpointInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 
 	// The number of private IP addresses that are assigned to an elastic network interface (ENI) in each zone. Only 1 is returned.
 	ZonePrivateIPAddressCount *float64 `json:"zonePrivateIpAddressCount,omitempty" tf:"zone_private_ip_address_count,omitempty"`
@@ -222,11 +221,11 @@ type VpcEndpointParameters struct {
 
 	// References to SecurityGroup in ecs to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupRefs []v1.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
+	SecurityGroupRefs []v2.NamespacedReference `json:"securityGroupRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in ecs to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupSelector *v1.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
+	SecurityGroupSelector *v2.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
 
 	// The ID of the endpoint service with which the endpoint is associated.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/privatelink/v1alpha1.VPCEndpointService
@@ -235,11 +234,11 @@ type VpcEndpointParameters struct {
 
 	// Reference to a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The name of the endpoint service with which the endpoint is associated.
 	// +kubebuilder:validation:Optional
@@ -265,11 +264,11 @@ type VpcEndpointParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 
 	// The number of private IP addresses that are assigned to an elastic network interface (ENI) in each zone. Only 1 is returned.
 	// +kubebuilder:validation:Optional
@@ -295,8 +294,8 @@ type VpcEndpointSpec struct {
 
 // VpcEndpointStatus defines the observed state of VpcEndpoint.
 type VpcEndpointStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VpcEndpointObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VpcEndpointObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

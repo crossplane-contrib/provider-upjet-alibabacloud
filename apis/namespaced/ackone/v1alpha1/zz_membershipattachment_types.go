@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MembershipAttachmentInitParameters struct {
@@ -24,11 +23,11 @@ type MembershipAttachmentInitParameters struct {
 
 	// Reference to a Cluster in ackone to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in ackone to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// The ID of the member being attached to the cluster.
 	// ID of the ACK cluster that needs to be managed by ACK One fleet
@@ -38,11 +37,11 @@ type MembershipAttachmentInitParameters struct {
 
 	// Reference to a ManagedKubernetes in ack to populate subClusterId.
 	// +kubebuilder:validation:Optional
-	SubClusterIDRef *v1.NamespacedReference `json:"subClusterIdRef,omitempty" tf:"-"`
+	SubClusterIDRef *v2.NamespacedReference `json:"subClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ManagedKubernetes in ack to populate subClusterId.
 	// +kubebuilder:validation:Optional
-	SubClusterIDSelector *v1.NamespacedSelector `json:"subClusterIdSelector,omitempty" tf:"-"`
+	SubClusterIDSelector *v2.NamespacedSelector `json:"subClusterIdSelector,omitempty" tf:"-"`
 }
 
 type MembershipAttachmentObservation struct {
@@ -70,11 +69,11 @@ type MembershipAttachmentParameters struct {
 
 	// Reference to a Cluster in ackone to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in ackone to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -90,11 +89,11 @@ type MembershipAttachmentParameters struct {
 
 	// Reference to a ManagedKubernetes in ack to populate subClusterId.
 	// +kubebuilder:validation:Optional
-	SubClusterIDRef *v1.NamespacedReference `json:"subClusterIdRef,omitempty" tf:"-"`
+	SubClusterIDRef *v2.NamespacedReference `json:"subClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a ManagedKubernetes in ack to populate subClusterId.
 	// +kubebuilder:validation:Optional
-	SubClusterIDSelector *v1.NamespacedSelector `json:"subClusterIdSelector,omitempty" tf:"-"`
+	SubClusterIDSelector *v2.NamespacedSelector `json:"subClusterIdSelector,omitempty" tf:"-"`
 }
 
 // MembershipAttachmentSpec defines the desired state of MembershipAttachment
@@ -116,8 +115,8 @@ type MembershipAttachmentSpec struct {
 
 // MembershipAttachmentStatus defines the observed state of MembershipAttachment.
 type MembershipAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MembershipAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MembershipAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

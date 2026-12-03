@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AscriptInitParameters struct {
@@ -37,11 +36,11 @@ type AscriptInitParameters struct {
 
 	// Reference to a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// Script execution location.
 	Position *string `json:"position,omitempty" tf:"position,omitempty"`
@@ -112,11 +111,11 @@ type AscriptParameters struct {
 
 	// Reference to a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// Script execution location.
 	// +kubebuilder:validation:Optional
@@ -180,8 +179,8 @@ type AscriptSpec struct {
 
 // AscriptStatus defines the observed state of Ascript.
 type AscriptStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AscriptObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AscriptObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

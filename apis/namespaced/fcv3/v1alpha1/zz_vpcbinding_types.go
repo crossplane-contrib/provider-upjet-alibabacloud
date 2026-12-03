@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VpcBindingInitParameters struct {
@@ -22,11 +21,11 @@ type VpcBindingInitParameters struct {
 
 	// Reference to a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameRef *v1.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
+	FunctionNameRef *v2.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
 
 	// Selector for a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameSelector *v1.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
+	FunctionNameSelector *v2.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
 
 	// VPC instance ID
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.VPC
@@ -34,11 +33,11 @@ type VpcBindingInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type VpcBindingObservation struct {
@@ -62,11 +61,11 @@ type VpcBindingParameters struct {
 
 	// Reference to a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameRef *v1.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
+	FunctionNameRef *v2.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
 
 	// Selector for a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameSelector *v1.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
+	FunctionNameSelector *v2.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -80,11 +79,11 @@ type VpcBindingParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 // VpcBindingSpec defines the desired state of VpcBinding
@@ -106,8 +105,8 @@ type VpcBindingSpec struct {
 
 // VpcBindingStatus defines the observed state of VpcBinding.
 type VpcBindingStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VpcBindingObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VpcBindingObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DBInstanceEndpointAddressInitParameters struct {
@@ -26,11 +25,11 @@ type DBInstanceEndpointAddressInitParameters struct {
 
 	// Reference to a DBInstanceEndpoint in rds to populate dbInstanceEndpointId.
 	// +kubebuilder:validation:Optional
-	DBInstanceEndpointIDRef *v1.NamespacedReference `json:"dbInstanceEndpointIdRef,omitempty" tf:"-"`
+	DBInstanceEndpointIDRef *v2.NamespacedReference `json:"dbInstanceEndpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a DBInstanceEndpoint in rds to populate dbInstanceEndpointId.
 	// +kubebuilder:validation:Optional
-	DBInstanceEndpointIDSelector *v1.NamespacedSelector `json:"dbInstanceEndpointIdSelector,omitempty" tf:"-"`
+	DBInstanceEndpointIDSelector *v2.NamespacedSelector `json:"dbInstanceEndpointIdSelector,omitempty" tf:"-"`
 
 	// The ID of the instance.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Instance
@@ -39,11 +38,11 @@ type DBInstanceEndpointAddressInitParameters struct {
 
 	// Reference to a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDRef *v1.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
+	DBInstanceIDRef *v2.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDSelector *v1.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
+	DBInstanceIDSelector *v2.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
 
 	// The port number of the public endpoint.
 	Port *string `json:"port,omitempty" tf:"port,omitempty"`
@@ -90,11 +89,11 @@ type DBInstanceEndpointAddressParameters struct {
 
 	// Reference to a DBInstanceEndpoint in rds to populate dbInstanceEndpointId.
 	// +kubebuilder:validation:Optional
-	DBInstanceEndpointIDRef *v1.NamespacedReference `json:"dbInstanceEndpointIdRef,omitempty" tf:"-"`
+	DBInstanceEndpointIDRef *v2.NamespacedReference `json:"dbInstanceEndpointIdRef,omitempty" tf:"-"`
 
 	// Selector for a DBInstanceEndpoint in rds to populate dbInstanceEndpointId.
 	// +kubebuilder:validation:Optional
-	DBInstanceEndpointIDSelector *v1.NamespacedSelector `json:"dbInstanceEndpointIdSelector,omitempty" tf:"-"`
+	DBInstanceEndpointIDSelector *v2.NamespacedSelector `json:"dbInstanceEndpointIdSelector,omitempty" tf:"-"`
 
 	// The ID of the instance.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Instance
@@ -104,11 +103,11 @@ type DBInstanceEndpointAddressParameters struct {
 
 	// Reference to a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDRef *v1.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
+	DBInstanceIDRef *v2.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDSelector *v1.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
+	DBInstanceIDSelector *v2.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
 
 	// The port number of the public endpoint.
 	// +kubebuilder:validation:Optional
@@ -139,8 +138,8 @@ type DBInstanceEndpointAddressSpec struct {
 
 // DBInstanceEndpointAddressStatus defines the observed state of DBInstanceEndpointAddress.
 type DBInstanceEndpointAddressStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DBInstanceEndpointAddressObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DBInstanceEndpointAddressObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

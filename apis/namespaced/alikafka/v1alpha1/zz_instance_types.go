@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ConfluentConfigInitParameters struct {
@@ -247,11 +246,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDRef *v1.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
+	KMSKeyIDRef *v2.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDSelector *v1.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
+	KMSKeyIDSelector *v2.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
 
 	// Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -274,11 +273,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a SecurityGroup in ecs to populate securityGroup.
 	// +kubebuilder:validation:Optional
-	SecurityGroupRef *v1.NamespacedReference `json:"securityGroupRef,omitempty" tf:"-"`
+	SecurityGroupRef *v2.NamespacedReference `json:"securityGroupRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in ecs to populate securityGroup.
 	// +kubebuilder:validation:Optional
-	SecurityGroupSelector *v1.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
+	SecurityGroupSelector *v2.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
 
 	// The zones among which you want to deploy the instance. For more information, see How to use it.
 	SelectedZones []*string `json:"selectedZones,omitempty" tf:"selected_zones,omitempty"`
@@ -302,11 +301,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 
 	// The ID of attaching vswitch to instance.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -314,19 +313,19 @@ type InstanceInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// References to Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIDsRefs []v1.NamespacedReference `json:"vswitchIDsRefs,omitempty" tf:"-"`
+	VswitchIDsRefs []v2.NamespacedReference `json:"vswitchIDsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIDsSelector *v1.NamespacedSelector `json:"vswitchIDsSelector,omitempty" tf:"-"`
+	VswitchIDsSelector *v2.NamespacedSelector `json:"vswitchIDsSelector,omitempty" tf:"-"`
 
 	// The IDs of the vSwitches with which the instance is associated.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -530,11 +529,11 @@ type InstanceParameters struct {
 
 	// Reference to a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDRef *v1.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
+	KMSKeyIDRef *v2.NamespacedReference `json:"kmsKeyIdRef,omitempty" tf:"-"`
 
 	// Selector for a Key in kms to populate kmsKeyId.
 	// +kubebuilder:validation:Optional
-	KMSKeyIDSelector *v1.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
+	KMSKeyIDSelector *v2.NamespacedSelector `json:"kmsKeyIdSelector,omitempty" tf:"-"`
 
 	// Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
 	// +kubebuilder:validation:Optional
@@ -568,11 +567,11 @@ type InstanceParameters struct {
 
 	// Reference to a SecurityGroup in ecs to populate securityGroup.
 	// +kubebuilder:validation:Optional
-	SecurityGroupRef *v1.NamespacedReference `json:"securityGroupRef,omitempty" tf:"-"`
+	SecurityGroupRef *v2.NamespacedReference `json:"securityGroupRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup in ecs to populate securityGroup.
 	// +kubebuilder:validation:Optional
-	SecurityGroupSelector *v1.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
+	SecurityGroupSelector *v2.NamespacedSelector `json:"securityGroupSelector,omitempty" tf:"-"`
 
 	// The zones among which you want to deploy the instance. For more information, see How to use it.
 	// +kubebuilder:validation:Optional
@@ -602,11 +601,11 @@ type InstanceParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 
 	// The ID of attaching vswitch to instance.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -615,19 +614,19 @@ type InstanceParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 
 	// References to Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIDsRefs []v1.NamespacedReference `json:"vswitchIDsRefs,omitempty" tf:"-"`
+	VswitchIDsRefs []v2.NamespacedReference `json:"vswitchIDsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Vswitch in vpc to populate vswitchIds.
 	// +kubebuilder:validation:Optional
-	VswitchIDsSelector *v1.NamespacedSelector `json:"vswitchIDsSelector,omitempty" tf:"-"`
+	VswitchIDsSelector *v2.NamespacedSelector `json:"vswitchIDsSelector,omitempty" tf:"-"`
 
 	// The IDs of the vSwitches with which the instance is associated.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -689,8 +688,8 @@ type InstanceSpec struct {
 
 // InstanceStatus defines the observed state of Instance.
 type InstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

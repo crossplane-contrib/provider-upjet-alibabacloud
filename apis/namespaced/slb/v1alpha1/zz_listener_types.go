@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ListenerInitParameters struct {
@@ -23,11 +22,11 @@ type ListenerInitParameters struct {
 
 	// References to ACL in slb to populate aclIds.
 	// +kubebuilder:validation:Optional
-	ACLIdsRefs []v1.NamespacedReference `json:"aclIdsRefs,omitempty" tf:"-"`
+	ACLIdsRefs []v2.NamespacedReference `json:"aclIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of ACL in slb to populate aclIds.
 	// +kubebuilder:validation:Optional
-	ACLIdsSelector *v1.NamespacedSelector `json:"aclIdsSelector,omitempty" tf:"-"`
+	ACLIdsSelector *v2.NamespacedSelector `json:"aclIdsSelector,omitempty" tf:"-"`
 
 	// Specifies whether to enable access control. Default value: off. Valid values: on, off.
 	ACLStatus *string `json:"aclStatus,omitempty" tf:"acl_status,omitempty"`
@@ -115,11 +114,11 @@ type ListenerInitParameters struct {
 
 	// Reference to a LoadBalancer in slb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDRef *v1.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
+	LoadBalancerIDRef *v2.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadBalancer in slb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDSelector *v1.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
+	LoadBalancerIDSelector *v2.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
 
 	// The ID of the primary/secondary server group. NOTE: You cannot set both server_group_id and master_slave_server_group_id.
 	MasterSlaveServerGroupID *string `json:"masterSlaveServerGroupId,omitempty" tf:"master_slave_server_group_id,omitempty"`
@@ -302,11 +301,11 @@ type ListenerParameters struct {
 
 	// References to ACL in slb to populate aclIds.
 	// +kubebuilder:validation:Optional
-	ACLIdsRefs []v1.NamespacedReference `json:"aclIdsRefs,omitempty" tf:"-"`
+	ACLIdsRefs []v2.NamespacedReference `json:"aclIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of ACL in slb to populate aclIds.
 	// +kubebuilder:validation:Optional
-	ACLIdsSelector *v1.NamespacedSelector `json:"aclIdsSelector,omitempty" tf:"-"`
+	ACLIdsSelector *v2.NamespacedSelector `json:"aclIdsSelector,omitempty" tf:"-"`
 
 	// Specifies whether to enable access control. Default value: off. Valid values: on, off.
 	// +kubebuilder:validation:Optional
@@ -421,11 +420,11 @@ type ListenerParameters struct {
 
 	// Reference to a LoadBalancer in slb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDRef *v1.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
+	LoadBalancerIDRef *v2.NamespacedReference `json:"loadBalancerIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadBalancer in slb to populate loadBalancerId.
 	// +kubebuilder:validation:Optional
-	LoadBalancerIDSelector *v1.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
+	LoadBalancerIDSelector *v2.NamespacedSelector `json:"loadBalancerIdSelector,omitempty" tf:"-"`
 
 	// The ID of the primary/secondary server group. NOTE: You cannot set both server_group_id and master_slave_server_group_id.
 	// +kubebuilder:validation:Optional
@@ -546,8 +545,8 @@ type ListenerSpec struct {
 
 // ListenerStatus defines the observed state of Listener.
 type ListenerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ListenerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ListenerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

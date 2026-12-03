@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type HTTPTriggerInitParameters struct {
@@ -40,11 +39,11 @@ type TriggerInitParameters struct {
 
 	// Reference to a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameRef *v1.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
+	FunctionNameRef *v2.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
 
 	// Selector for a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameSelector *v1.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
+	FunctionNameSelector *v2.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
 
 	// The role required by the event source (such as OSS) to call the function.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Role
@@ -53,11 +52,11 @@ type TriggerInitParameters struct {
 
 	// Reference to a Role in ram to populate invocationRole.
 	// +kubebuilder:validation:Optional
-	InvocationRoleRef *v1.NamespacedReference `json:"invocationRoleRef,omitempty" tf:"-"`
+	InvocationRoleRef *v2.NamespacedReference `json:"invocationRoleRef,omitempty" tf:"-"`
 
 	// Selector for a Role in ram to populate invocationRole.
 	// +kubebuilder:validation:Optional
-	InvocationRoleSelector *v1.NamespacedSelector `json:"invocationRoleSelector,omitempty" tf:"-"`
+	InvocationRoleSelector *v2.NamespacedSelector `json:"invocationRoleSelector,omitempty" tf:"-"`
 
 	// The version or alias of the function
 	Qualifier *string `json:"qualifier,omitempty" tf:"qualifier,omitempty"`
@@ -136,11 +135,11 @@ type TriggerParameters struct {
 
 	// Reference to a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameRef *v1.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
+	FunctionNameRef *v2.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
 
 	// Selector for a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameSelector *v1.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
+	FunctionNameSelector *v2.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
 
 	// The role required by the event source (such as OSS) to call the function.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Role
@@ -150,11 +149,11 @@ type TriggerParameters struct {
 
 	// Reference to a Role in ram to populate invocationRole.
 	// +kubebuilder:validation:Optional
-	InvocationRoleRef *v1.NamespacedReference `json:"invocationRoleRef,omitempty" tf:"-"`
+	InvocationRoleRef *v2.NamespacedReference `json:"invocationRoleRef,omitempty" tf:"-"`
 
 	// Selector for a Role in ram to populate invocationRole.
 	// +kubebuilder:validation:Optional
-	InvocationRoleSelector *v1.NamespacedSelector `json:"invocationRoleSelector,omitempty" tf:"-"`
+	InvocationRoleSelector *v2.NamespacedSelector `json:"invocationRoleSelector,omitempty" tf:"-"`
 
 	// The version or alias of the function
 	// +kubebuilder:validation:Optional
@@ -201,8 +200,8 @@ type TriggerSpec struct {
 
 // TriggerStatus defines the observed state of Trigger.
 type TriggerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        TriggerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               TriggerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

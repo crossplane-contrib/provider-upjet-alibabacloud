@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccountInitParameters struct {
@@ -23,7 +22,7 @@ type AccountInitParameters struct {
 	AccountName *string `json:"accountName,omitempty" tf:"account_name,omitempty"`
 
 	// The password of the account. It conflicts with password, kms_encrypted_password and account_password_wo, and one of the four password sources must be set.
-	AccountPasswordSecretRef *v1.LocalSecretKeySelector `json:"accountPasswordSecretRef,omitempty" tf:"-"`
+	AccountPasswordSecretRef *v2.LocalSecretKeySelector `json:"accountPasswordSecretRef,omitempty" tf:"-"`
 
 	// The account type. Valid values:
 	AccountType *string `json:"accountType,omitempty" tf:"account_type,omitempty"`
@@ -38,11 +37,11 @@ type AccountInitParameters struct {
 
 	// Reference to a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDRef *v1.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
+	DBInstanceIDRef *v2.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDSelector *v1.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
+	DBInstanceIDSelector *v2.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
 
 	// An KMS encrypts password used to a db account. It conflicts with account_password, password and account_password_wo, and one of the four password sources must be set.
 	KMSEncryptedPassword *string `json:"kmsEncryptedPassword,omitempty" tf:"kms_encrypted_password,omitempty"`
@@ -104,7 +103,7 @@ type AccountParameters struct {
 
 	// The password of the account. It conflicts with password, kms_encrypted_password and account_password_wo, and one of the four password sources must be set.
 	// +kubebuilder:validation:Optional
-	AccountPasswordSecretRef *v1.LocalSecretKeySelector `json:"accountPasswordSecretRef,omitempty" tf:"-"`
+	AccountPasswordSecretRef *v2.LocalSecretKeySelector `json:"accountPasswordSecretRef,omitempty" tf:"-"`
 
 	// The account type. Valid values:
 	// +kubebuilder:validation:Optional
@@ -122,11 +121,11 @@ type AccountParameters struct {
 
 	// Reference to a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDRef *v1.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
+	DBInstanceIDRef *v2.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDSelector *v1.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
+	DBInstanceIDSelector *v2.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
 
 	// An KMS encrypts password used to a db account. It conflicts with account_password, password and account_password_wo, and one of the four password sources must be set.
 	// +kubebuilder:validation:Optional
@@ -170,8 +169,8 @@ type AccountSpec struct {
 
 // AccountStatus defines the observed state of Account.
 type AccountStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AccountObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AccountObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CustomLineInitParameters struct {
@@ -25,11 +24,11 @@ type CustomLineInitParameters struct {
 
 	// Reference to a Domain in alidns to populate domainName.
 	// +kubebuilder:validation:Optional
-	DomainNameRef *v1.NamespacedReference `json:"domainNameRef,omitempty" tf:"-"`
+	DomainNameRef *v2.NamespacedReference `json:"domainNameRef,omitempty" tf:"-"`
 
 	// Selector for a Domain in alidns to populate domainName.
 	// +kubebuilder:validation:Optional
-	DomainNameSelector *v1.NamespacedSelector `json:"domainNameSelector,omitempty" tf:"-"`
+	DomainNameSelector *v2.NamespacedSelector `json:"domainNameSelector,omitempty" tf:"-"`
 
 	// The IP segment list. See ip_segment_list below for details.
 	IPSegmentList []IPSegmentListInitParameters `json:"ipSegmentList,omitempty" tf:"ip_segment_list,omitempty"`
@@ -68,11 +67,11 @@ type CustomLineParameters struct {
 
 	// Reference to a Domain in alidns to populate domainName.
 	// +kubebuilder:validation:Optional
-	DomainNameRef *v1.NamespacedReference `json:"domainNameRef,omitempty" tf:"-"`
+	DomainNameRef *v2.NamespacedReference `json:"domainNameRef,omitempty" tf:"-"`
 
 	// Selector for a Domain in alidns to populate domainName.
 	// +kubebuilder:validation:Optional
-	DomainNameSelector *v1.NamespacedSelector `json:"domainNameSelector,omitempty" tf:"-"`
+	DomainNameSelector *v2.NamespacedSelector `json:"domainNameSelector,omitempty" tf:"-"`
 
 	// The IP segment list. See ip_segment_list below for details.
 	// +kubebuilder:validation:Optional
@@ -136,8 +135,8 @@ type CustomLineSpec struct {
 
 // CustomLineStatus defines the observed state of CustomLine.
 type CustomLineStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        CustomLineObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               CustomLineObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BucketCnameInitParameters struct {
@@ -22,11 +21,11 @@ type BucketCnameInitParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// The container for the certificate configuration. See certificate below.
 	Certificate []CertificateInitParameters `json:"certificate,omitempty" tf:"certificate,omitempty"`
@@ -41,11 +40,11 @@ type BucketCnameInitParameters struct {
 
 	// Reference to a Record in alidns to populate domain.
 	// +kubebuilder:validation:Optional
-	DomainRef *v1.NamespacedReference `json:"domainRef,omitempty" tf:"-"`
+	DomainRef *v2.NamespacedReference `json:"domainRef,omitempty" tf:"-"`
 
 	// Selector for a Record in alidns to populate domain.
 	// +kubebuilder:validation:Optional
-	DomainSelector *v1.NamespacedSelector `json:"domainSelector,omitempty" tf:"-"`
+	DomainSelector *v2.NamespacedSelector `json:"domainSelector,omitempty" tf:"-"`
 
 	// Whether to force overwrite certificate.
 	Force *bool `json:"force,omitempty" tf:"force,omitempty"`
@@ -90,11 +89,11 @@ type BucketCnameParameters struct {
 
 	// Reference to a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// The container for the certificate configuration. See certificate below.
 	// +kubebuilder:validation:Optional
@@ -112,11 +111,11 @@ type BucketCnameParameters struct {
 
 	// Reference to a Record in alidns to populate domain.
 	// +kubebuilder:validation:Optional
-	DomainRef *v1.NamespacedReference `json:"domainRef,omitempty" tf:"-"`
+	DomainRef *v2.NamespacedReference `json:"domainRef,omitempty" tf:"-"`
 
 	// Selector for a Record in alidns to populate domain.
 	// +kubebuilder:validation:Optional
-	DomainSelector *v1.NamespacedSelector `json:"domainSelector,omitempty" tf:"-"`
+	DomainSelector *v2.NamespacedSelector `json:"domainSelector,omitempty" tf:"-"`
 
 	// Whether to force overwrite certificate.
 	// +kubebuilder:validation:Optional
@@ -138,10 +137,10 @@ type CertificateInitParameters struct {
 	CertID *string `json:"certId,omitempty" tf:"cert_id,omitempty"`
 
 	// The certificate public key.
-	CertificateSecretRef *v1.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
+	CertificateSecretRef *v2.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
 
 	// The certificate private key.
-	PrivateKeySecretRef *v1.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
+	PrivateKeySecretRef *v2.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
 }
 
 type CertificateObservation struct {
@@ -176,11 +175,11 @@ type CertificateParameters struct {
 
 	// The certificate public key.
 	// +kubebuilder:validation:Optional
-	CertificateSecretRef *v1.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
+	CertificateSecretRef *v2.LocalSecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
 
 	// The certificate private key.
 	// +kubebuilder:validation:Optional
-	PrivateKeySecretRef *v1.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
+	PrivateKeySecretRef *v2.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
 }
 
 // BucketCnameSpec defines the desired state of BucketCname
@@ -202,8 +201,8 @@ type BucketCnameSpec struct {
 
 // BucketCnameStatus defines the observed state of BucketCname.
 type BucketCnameStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BucketCnameObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BucketCnameObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

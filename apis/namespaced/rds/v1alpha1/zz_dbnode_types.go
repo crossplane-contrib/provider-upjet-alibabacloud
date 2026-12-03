@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DBNodeInitParameters struct {
@@ -23,11 +22,11 @@ type DBNodeInitParameters struct {
 
 	// Reference to a Instance in rds to populate classCode.
 	// +kubebuilder:validation:Optional
-	ClassCodeRef *v1.NamespacedReference `json:"classCodeRef,omitempty" tf:"-"`
+	ClassCodeRef *v2.NamespacedReference `json:"classCodeRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate classCode.
 	// +kubebuilder:validation:Optional
-	ClassCodeSelector *v1.NamespacedSelector `json:"classCodeSelector,omitempty" tf:"-"`
+	ClassCodeSelector *v2.NamespacedSelector `json:"classCodeSelector,omitempty" tf:"-"`
 
 	// The Id of instance that can run database.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Instance
@@ -36,11 +35,11 @@ type DBNodeInitParameters struct {
 
 	// Reference to a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDRef *v1.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
+	DBInstanceIDRef *v2.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDSelector *v1.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
+	DBInstanceIDSelector *v2.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
 
 	// The zone ID of the node.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/vpc/v1alpha1.Vswitch
@@ -49,11 +48,11 @@ type DBNodeInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDRef *v1.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
+	ZoneIDRef *v2.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDSelector *v1.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
+	ZoneIDSelector *v2.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
 type DBNodeObservation struct {
@@ -90,11 +89,11 @@ type DBNodeParameters struct {
 
 	// Reference to a Instance in rds to populate classCode.
 	// +kubebuilder:validation:Optional
-	ClassCodeRef *v1.NamespacedReference `json:"classCodeRef,omitempty" tf:"-"`
+	ClassCodeRef *v2.NamespacedReference `json:"classCodeRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate classCode.
 	// +kubebuilder:validation:Optional
-	ClassCodeSelector *v1.NamespacedSelector `json:"classCodeSelector,omitempty" tf:"-"`
+	ClassCodeSelector *v2.NamespacedSelector `json:"classCodeSelector,omitempty" tf:"-"`
 
 	// The Id of instance that can run database.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Instance
@@ -104,11 +103,11 @@ type DBNodeParameters struct {
 
 	// Reference to a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDRef *v1.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
+	DBInstanceIDRef *v2.NamespacedReference `json:"dbInstanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate dbInstanceId.
 	// +kubebuilder:validation:Optional
-	DBInstanceIDSelector *v1.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
+	DBInstanceIDSelector *v2.NamespacedSelector `json:"dbInstanceIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -123,11 +122,11 @@ type DBNodeParameters struct {
 
 	// Reference to a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDRef *v1.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
+	ZoneIDRef *v2.NamespacedReference `json:"zoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDSelector *v1.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
+	ZoneIDSelector *v2.NamespacedSelector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
 // DBNodeSpec defines the desired state of DBNode
@@ -149,8 +148,8 @@ type DBNodeSpec struct {
 
 // DBNodeStatus defines the observed state of DBNode.
 type DBNodeStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DBNodeObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DBNodeObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

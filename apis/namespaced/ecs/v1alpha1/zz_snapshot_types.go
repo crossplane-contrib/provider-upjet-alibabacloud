@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SnapshotInitParameters struct {
@@ -28,11 +27,11 @@ type SnapshotInitParameters struct {
 
 	// Reference to a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// Specifies whether to force delete the snapshot that has been used to create disks. Valid values:
 	Force *bool `json:"force,omitempty" tf:"force,omitempty"`
@@ -116,11 +115,11 @@ type SnapshotParameters struct {
 
 	// Reference to a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// Specifies whether to force delete the snapshot that has been used to create disks. Valid values:
 	// +kubebuilder:validation:Optional
@@ -172,8 +171,8 @@ type SnapshotSpec struct {
 
 // SnapshotStatus defines the observed state of Snapshot.
 type SnapshotStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SnapshotObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SnapshotObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

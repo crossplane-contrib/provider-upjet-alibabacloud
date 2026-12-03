@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AliasInitParameters struct {
@@ -32,11 +31,11 @@ type AliasInitParameters struct {
 
 	// Reference to a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameRef *v1.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
+	FunctionNameRef *v2.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
 
 	// Selector for a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameSelector *v1.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
+	FunctionNameSelector *v2.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
 
 	// The version that the alias points
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/fcv3/v1alpha1.FunctionVersion
@@ -45,11 +44,11 @@ type AliasInitParameters struct {
 
 	// Reference to a FunctionVersion in fcv3 to populate versionId.
 	// +kubebuilder:validation:Optional
-	VersionIDRef *v1.NamespacedReference `json:"versionIdRef,omitempty" tf:"-"`
+	VersionIDRef *v2.NamespacedReference `json:"versionIdRef,omitempty" tf:"-"`
 
 	// Selector for a FunctionVersion in fcv3 to populate versionId.
 	// +kubebuilder:validation:Optional
-	VersionIDSelector *v1.NamespacedSelector `json:"versionIdSelector,omitempty" tf:"-"`
+	VersionIDSelector *v2.NamespacedSelector `json:"versionIdSelector,omitempty" tf:"-"`
 }
 
 type AliasObservation struct {
@@ -102,11 +101,11 @@ type AliasParameters struct {
 
 	// Reference to a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameRef *v1.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
+	FunctionNameRef *v2.NamespacedReference `json:"functionNameRef,omitempty" tf:"-"`
 
 	// Selector for a Function in fcv3 to populate functionName.
 	// +kubebuilder:validation:Optional
-	FunctionNameSelector *v1.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
+	FunctionNameSelector *v2.NamespacedSelector `json:"functionNameSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -121,11 +120,11 @@ type AliasParameters struct {
 
 	// Reference to a FunctionVersion in fcv3 to populate versionId.
 	// +kubebuilder:validation:Optional
-	VersionIDRef *v1.NamespacedReference `json:"versionIdRef,omitempty" tf:"-"`
+	VersionIDRef *v2.NamespacedReference `json:"versionIdRef,omitempty" tf:"-"`
 
 	// Selector for a FunctionVersion in fcv3 to populate versionId.
 	// +kubebuilder:validation:Optional
-	VersionIDSelector *v1.NamespacedSelector `json:"versionIdSelector,omitempty" tf:"-"`
+	VersionIDSelector *v2.NamespacedSelector `json:"versionIdSelector,omitempty" tf:"-"`
 }
 
 // AliasSpec defines the desired state of Alias
@@ -147,8 +146,8 @@ type AliasSpec struct {
 
 // AliasStatus defines the observed state of Alias.
 type AliasStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AliasObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AliasObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DefaultPatchBaselineInitParameters struct {
@@ -23,11 +22,11 @@ type DefaultPatchBaselineInitParameters struct {
 
 	// Reference to a PatchBaseline in oos to populate patchBaselineName.
 	// +kubebuilder:validation:Optional
-	PatchBaselineNameRef *v1.NamespacedReference `json:"patchBaselineNameRef,omitempty" tf:"-"`
+	PatchBaselineNameRef *v2.NamespacedReference `json:"patchBaselineNameRef,omitempty" tf:"-"`
 
 	// Selector for a PatchBaseline in oos to populate patchBaselineName.
 	// +kubebuilder:validation:Optional
-	PatchBaselineNameSelector *v1.NamespacedSelector `json:"patchBaselineNameSelector,omitempty" tf:"-"`
+	PatchBaselineNameSelector *v2.NamespacedSelector `json:"patchBaselineNameSelector,omitempty" tf:"-"`
 }
 
 type DefaultPatchBaselineObservation struct {
@@ -52,11 +51,11 @@ type DefaultPatchBaselineParameters struct {
 
 	// Reference to a PatchBaseline in oos to populate patchBaselineName.
 	// +kubebuilder:validation:Optional
-	PatchBaselineNameRef *v1.NamespacedReference `json:"patchBaselineNameRef,omitempty" tf:"-"`
+	PatchBaselineNameRef *v2.NamespacedReference `json:"patchBaselineNameRef,omitempty" tf:"-"`
 
 	// Selector for a PatchBaseline in oos to populate patchBaselineName.
 	// +kubebuilder:validation:Optional
-	PatchBaselineNameSelector *v1.NamespacedSelector `json:"patchBaselineNameSelector,omitempty" tf:"-"`
+	PatchBaselineNameSelector *v2.NamespacedSelector `json:"patchBaselineNameSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -83,8 +82,8 @@ type DefaultPatchBaselineSpec struct {
 
 // DefaultPatchBaselineStatus defines the observed state of DefaultPatchBaseline.
 type DefaultPatchBaselineStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DefaultPatchBaselineObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DefaultPatchBaselineObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

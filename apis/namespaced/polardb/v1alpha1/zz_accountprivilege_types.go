@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccountPrivilegeInitParameters struct {
@@ -23,11 +22,11 @@ type AccountPrivilegeInitParameters struct {
 
 	// Reference to a Account in polardb to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameRef *v1.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
+	AccountNameRef *v2.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in polardb to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameSelector *v1.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
+	AccountNameSelector *v2.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
 
 	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
 	AccountPrivilege *string `json:"accountPrivilege,omitempty" tf:"account_privilege,omitempty"`
@@ -39,11 +38,11 @@ type AccountPrivilegeInitParameters struct {
 
 	// Reference to a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDRef *v1.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
+	DBClusterIDRef *v2.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDSelector *v1.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
+	DBClusterIDSelector *v2.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
 
 	// List of specified database name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/polardb/v1alpha1.Database
@@ -53,11 +52,11 @@ type AccountPrivilegeInitParameters struct {
 
 	// References to Database in polardb to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesRefs []v1.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
+	DBNamesRefs []v2.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Database in polardb to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesSelector *v1.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
+	DBNamesSelector *v2.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
 }
 
 type AccountPrivilegeObservation struct {
@@ -89,11 +88,11 @@ type AccountPrivilegeParameters struct {
 
 	// Reference to a Account in polardb to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameRef *v1.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
+	AccountNameRef *v2.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in polardb to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameSelector *v1.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
+	AccountNameSelector *v2.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
 
 	// The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
 	// +kubebuilder:validation:Optional
@@ -107,11 +106,11 @@ type AccountPrivilegeParameters struct {
 
 	// Reference to a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDRef *v1.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
+	DBClusterIDRef *v2.NamespacedReference `json:"dbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a Cluster in polardb to populate dbClusterId.
 	// +kubebuilder:validation:Optional
-	DBClusterIDSelector *v1.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
+	DBClusterIDSelector *v2.NamespacedSelector `json:"dbClusterIdSelector,omitempty" tf:"-"`
 
 	// List of specified database name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/polardb/v1alpha1.Database
@@ -122,11 +121,11 @@ type AccountPrivilegeParameters struct {
 
 	// References to Database in polardb to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesRefs []v1.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
+	DBNamesRefs []v2.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Database in polardb to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesSelector *v1.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
+	DBNamesSelector *v2.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -153,8 +152,8 @@ type AccountPrivilegeSpec struct {
 
 // AccountPrivilegeStatus defines the observed state of AccountPrivilege.
 type AccountPrivilegeStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AccountPrivilegeObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AccountPrivilegeObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

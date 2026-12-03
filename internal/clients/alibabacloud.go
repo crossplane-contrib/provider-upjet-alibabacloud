@@ -11,8 +11,8 @@ import (
 	"os"
 	"strings"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/fieldpath"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"k8s.io/apimachinery/pkg/runtime"
 
 	"github.com/crossplane-contrib/provider-alibabacloud/internal/version"
@@ -431,8 +431,8 @@ func stringCredential(creds map[string]any, key string) string {
 func extractCredentials(ctx context.Context, c client.Client, spec *namespacedv1beta1.ProviderConfigSpec, namespace string) (map[string]any, error) {
 	creds := map[string]any{}
 
-	if spec.Credentials.Source == v1.CredentialsSourceInjectedIdentity ||
-		spec.Credentials.Source == v1.CredentialsSourceNone {
+	if spec.Credentials.Source == xpv2.CredentialsSourceInjectedIdentity ||
+		spec.Credentials.Source == xpv2.CredentialsSourceNone {
 		return creds, nil
 	}
 

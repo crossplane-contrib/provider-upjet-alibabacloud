@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type UserPolicyAttachmentInitParameters struct {
@@ -23,11 +22,11 @@ type UserPolicyAttachmentInitParameters struct {
 
 	// Reference to a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameRef *v1.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
+	PolicyNameRef *v2.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameSelector *v1.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
+	PolicyNameSelector *v2.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
 
 	// Permission policy type.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Policy
@@ -36,11 +35,11 @@ type UserPolicyAttachmentInitParameters struct {
 
 	// Reference to a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeRef *v1.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
+	PolicyTypeRef *v2.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeSelector *v1.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
+	PolicyTypeSelector *v2.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
 
 	// The name of the RAM user.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.User
@@ -49,11 +48,11 @@ type UserPolicyAttachmentInitParameters struct {
 
 	// Reference to a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameRef *v1.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
+	UserNameRef *v2.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
 
 	// Selector for a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameSelector *v1.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
+	UserNameSelector *v2.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
 }
 
 type UserPolicyAttachmentObservation struct {
@@ -81,11 +80,11 @@ type UserPolicyAttachmentParameters struct {
 
 	// Reference to a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameRef *v1.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
+	PolicyNameRef *v2.NamespacedReference `json:"policyNameRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyName.
 	// +kubebuilder:validation:Optional
-	PolicyNameSelector *v1.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
+	PolicyNameSelector *v2.NamespacedSelector `json:"policyNameSelector,omitempty" tf:"-"`
 
 	// Permission policy type.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.Policy
@@ -95,11 +94,11 @@ type UserPolicyAttachmentParameters struct {
 
 	// Reference to a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeRef *v1.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
+	PolicyTypeRef *v2.NamespacedReference `json:"policyTypeRef,omitempty" tf:"-"`
 
 	// Selector for a Policy in ram to populate policyType.
 	// +kubebuilder:validation:Optional
-	PolicyTypeSelector *v1.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
+	PolicyTypeSelector *v2.NamespacedSelector `json:"policyTypeSelector,omitempty" tf:"-"`
 
 	// The name of the RAM user.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ram/v1alpha1.User
@@ -109,11 +108,11 @@ type UserPolicyAttachmentParameters struct {
 
 	// Reference to a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameRef *v1.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
+	UserNameRef *v2.NamespacedReference `json:"userNameRef,omitempty" tf:"-"`
 
 	// Selector for a User in ram to populate userName.
 	// +kubebuilder:validation:Optional
-	UserNameSelector *v1.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
+	UserNameSelector *v2.NamespacedSelector `json:"userNameSelector,omitempty" tf:"-"`
 }
 
 // UserPolicyAttachmentSpec defines the desired state of UserPolicyAttachment
@@ -135,8 +134,8 @@ type UserPolicyAttachmentSpec struct {
 
 // UserPolicyAttachmentStatus defines the observed state of UserPolicyAttachment.
 type UserPolicyAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        UserPolicyAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               UserPolicyAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

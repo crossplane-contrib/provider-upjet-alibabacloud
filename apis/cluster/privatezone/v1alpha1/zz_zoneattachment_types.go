@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ZoneAttachmentInitParameters struct {
@@ -29,11 +29,11 @@ type ZoneAttachmentInitParameters struct {
 
 	// References to VPC in vpc to populate vpcIds.
 	// +kubebuilder:validation:Optional
-	VPCIdsRefs []v1.Reference `json:"vpcIdsRefs,omitempty" tf:"-"`
+	VPCIdsRefs []v2.Reference `json:"vpcIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of VPC in vpc to populate vpcIds.
 	// +kubebuilder:validation:Optional
-	VPCIdsSelector *v1.Selector `json:"vpcIdsSelector,omitempty" tf:"-"`
+	VPCIdsSelector *v2.Selector `json:"vpcIdsSelector,omitempty" tf:"-"`
 
 	// See vpcs below.Recommend to use vpcs.
 	Vpcs []ZoneAttachmentVpcsInitParameters `json:"vpcs,omitempty" tf:"vpcs,omitempty"`
@@ -44,11 +44,11 @@ type ZoneAttachmentInitParameters struct {
 
 	// Reference to a Zone in privatezone to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDRef *v1.Reference `json:"zoneIdRef,omitempty" tf:"-"`
+	ZoneIDRef *v2.Reference `json:"zoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Zone in privatezone to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDSelector *v1.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
+	ZoneIDSelector *v2.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
 type ZoneAttachmentObservation struct {
@@ -97,11 +97,11 @@ type ZoneAttachmentParameters struct {
 
 	// References to VPC in vpc to populate vpcIds.
 	// +kubebuilder:validation:Optional
-	VPCIdsRefs []v1.Reference `json:"vpcIdsRefs,omitempty" tf:"-"`
+	VPCIdsRefs []v2.Reference `json:"vpcIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of VPC in vpc to populate vpcIds.
 	// +kubebuilder:validation:Optional
-	VPCIdsSelector *v1.Selector `json:"vpcIdsSelector,omitempty" tf:"-"`
+	VPCIdsSelector *v2.Selector `json:"vpcIdsSelector,omitempty" tf:"-"`
 
 	// See vpcs below.Recommend to use vpcs.
 	// +kubebuilder:validation:Optional
@@ -114,11 +114,11 @@ type ZoneAttachmentParameters struct {
 
 	// Reference to a Zone in privatezone to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDRef *v1.Reference `json:"zoneIdRef,omitempty" tf:"-"`
+	ZoneIDRef *v2.Reference `json:"zoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Zone in privatezone to populate zoneId.
 	// +kubebuilder:validation:Optional
-	ZoneIDSelector *v1.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
+	ZoneIDSelector *v2.Selector `json:"zoneIdSelector,omitempty" tf:"-"`
 }
 
 type ZoneAttachmentVpcsInitParameters struct {
@@ -133,11 +133,11 @@ type ZoneAttachmentVpcsInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.Reference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.Reference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type ZoneAttachmentVpcsObservation struct {
@@ -163,17 +163,17 @@ type ZoneAttachmentVpcsParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.Reference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.Reference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.Selector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 // ZoneAttachmentSpec defines the desired state of ZoneAttachment
 type ZoneAttachmentSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ZoneAttachmentParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ZoneAttachmentParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -189,8 +189,8 @@ type ZoneAttachmentSpec struct {
 
 // ZoneAttachmentStatus defines the observed state of ZoneAttachment.
 type ZoneAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ZoneAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ZoneAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

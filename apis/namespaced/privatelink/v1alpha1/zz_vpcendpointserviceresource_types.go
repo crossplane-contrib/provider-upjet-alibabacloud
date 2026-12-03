@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VpcEndpointServiceResourceInitParameters struct {
@@ -25,11 +24,11 @@ type VpcEndpointServiceResourceInitParameters struct {
 
 	// Reference to a LoadBalancer in alb to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadBalancer in alb to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
 
 	// Service resource type, value:
 	ResourceType *string `json:"resourceType,omitempty" tf:"resource_type,omitempty"`
@@ -40,11 +39,11 @@ type VpcEndpointServiceResourceInitParameters struct {
 
 	// Reference to a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
 	ZoneID *string `json:"zoneId,omitempty" tf:"zone_id,omitempty"`
@@ -92,11 +91,11 @@ type VpcEndpointServiceResourceParameters struct {
 
 	// Reference to a LoadBalancer in alb to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDRef *v1.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
+	ResourceIDRef *v2.NamespacedReference `json:"resourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a LoadBalancer in alb to populate resourceId.
 	// +kubebuilder:validation:Optional
-	ResourceIDSelector *v1.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
+	ResourceIDSelector *v2.NamespacedSelector `json:"resourceIdSelector,omitempty" tf:"-"`
 
 	// Service resource type, value:
 	// +kubebuilder:validation:Optional
@@ -109,11 +108,11 @@ type VpcEndpointServiceResourceParameters struct {
 
 	// Reference to a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPCEndpointService in privatelink to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
 	// +kubebuilder:validation:Optional
@@ -139,8 +138,8 @@ type VpcEndpointServiceResourceSpec struct {
 
 // VpcEndpointServiceResourceStatus defines the observed state of VpcEndpointServiceResource.
 type VpcEndpointServiceResourceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VpcEndpointServiceResourceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VpcEndpointServiceResourceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

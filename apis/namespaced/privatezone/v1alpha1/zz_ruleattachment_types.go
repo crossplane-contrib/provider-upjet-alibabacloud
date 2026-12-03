@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RuleAttachmentInitParameters struct {
@@ -22,11 +21,11 @@ type RuleAttachmentInitParameters struct {
 
 	// Reference to a Rule in privatezone to populate ruleId.
 	// +kubebuilder:validation:Optional
-	RuleIDRef *v1.NamespacedReference `json:"ruleIdRef,omitempty" tf:"-"`
+	RuleIDRef *v2.NamespacedReference `json:"ruleIdRef,omitempty" tf:"-"`
 
 	// Selector for a Rule in privatezone to populate ruleId.
 	// +kubebuilder:validation:Optional
-	RuleIDSelector *v1.NamespacedSelector `json:"ruleIdSelector,omitempty" tf:"-"`
+	RuleIDSelector *v2.NamespacedSelector `json:"ruleIdSelector,omitempty" tf:"-"`
 
 	// The List of the VPC. See vpcs below.
 	Vpcs []VpcsInitParameters `json:"vpcs,omitempty" tf:"vpcs,omitempty"`
@@ -58,11 +57,11 @@ type RuleAttachmentParameters struct {
 
 	// Reference to a Rule in privatezone to populate ruleId.
 	// +kubebuilder:validation:Optional
-	RuleIDRef *v1.NamespacedReference `json:"ruleIdRef,omitempty" tf:"-"`
+	RuleIDRef *v2.NamespacedReference `json:"ruleIdRef,omitempty" tf:"-"`
 
 	// Selector for a Rule in privatezone to populate ruleId.
 	// +kubebuilder:validation:Optional
-	RuleIDSelector *v1.NamespacedSelector `json:"ruleIdSelector,omitempty" tf:"-"`
+	RuleIDSelector *v2.NamespacedSelector `json:"ruleIdSelector,omitempty" tf:"-"`
 
 	// The List of the VPC. See vpcs below.
 	// +kubebuilder:validation:Optional
@@ -81,11 +80,11 @@ type VpcsInitParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 type VpcsObservation struct {
@@ -111,11 +110,11 @@ type VpcsParameters struct {
 
 	// Reference to a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDRef *v1.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
+	VPCIDRef *v2.NamespacedReference `json:"vpcIdRef,omitempty" tf:"-"`
 
 	// Selector for a VPC in vpc to populate vpcId.
 	// +kubebuilder:validation:Optional
-	VPCIDSelector *v1.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
+	VPCIDSelector *v2.NamespacedSelector `json:"vpcIdSelector,omitempty" tf:"-"`
 }
 
 // RuleAttachmentSpec defines the desired state of RuleAttachment
@@ -137,8 +136,8 @@ type RuleAttachmentSpec struct {
 
 // RuleAttachmentStatus defines the observed state of RuleAttachment.
 type RuleAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RuleAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RuleAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

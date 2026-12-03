@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ServiceSettingInitParameters struct {
@@ -23,11 +22,11 @@ type ServiceSettingInitParameters struct {
 
 	// Reference to a Bucket in oss to populate deliveryOssBucketName.
 	// +kubebuilder:validation:Optional
-	DeliveryOssBucketNameRef *v1.NamespacedReference `json:"deliveryOssBucketNameRef,omitempty" tf:"-"`
+	DeliveryOssBucketNameRef *v2.NamespacedReference `json:"deliveryOssBucketNameRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate deliveryOssBucketName.
 	// +kubebuilder:validation:Optional
-	DeliveryOssBucketNameSelector *v1.NamespacedSelector `json:"deliveryOssBucketNameSelector,omitempty" tf:"-"`
+	DeliveryOssBucketNameSelector *v2.NamespacedSelector `json:"deliveryOssBucketNameSelector,omitempty" tf:"-"`
 
 	// Is the recording function for the OSS delivery template enabled.
 	DeliveryOssEnabled *bool `json:"deliveryOssEnabled,omitempty" tf:"delivery_oss_enabled,omitempty"`
@@ -45,11 +44,11 @@ type ServiceSettingInitParameters struct {
 
 	// Reference to a Project in sls to populate deliverySlsProjectName.
 	// +kubebuilder:validation:Optional
-	DeliverySlsProjectNameRef *v1.NamespacedReference `json:"deliverySlsProjectNameRef,omitempty" tf:"-"`
+	DeliverySlsProjectNameRef *v2.NamespacedReference `json:"deliverySlsProjectNameRef,omitempty" tf:"-"`
 
 	// Selector for a Project in sls to populate deliverySlsProjectName.
 	// +kubebuilder:validation:Optional
-	DeliverySlsProjectNameSelector *v1.NamespacedSelector `json:"deliverySlsProjectNameSelector,omitempty" tf:"-"`
+	DeliverySlsProjectNameSelector *v2.NamespacedSelector `json:"deliverySlsProjectNameSelector,omitempty" tf:"-"`
 }
 
 type ServiceSettingObservation struct {
@@ -82,11 +81,11 @@ type ServiceSettingParameters struct {
 
 	// Reference to a Bucket in oss to populate deliveryOssBucketName.
 	// +kubebuilder:validation:Optional
-	DeliveryOssBucketNameRef *v1.NamespacedReference `json:"deliveryOssBucketNameRef,omitempty" tf:"-"`
+	DeliveryOssBucketNameRef *v2.NamespacedReference `json:"deliveryOssBucketNameRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket in oss to populate deliveryOssBucketName.
 	// +kubebuilder:validation:Optional
-	DeliveryOssBucketNameSelector *v1.NamespacedSelector `json:"deliveryOssBucketNameSelector,omitempty" tf:"-"`
+	DeliveryOssBucketNameSelector *v2.NamespacedSelector `json:"deliveryOssBucketNameSelector,omitempty" tf:"-"`
 
 	// Is the recording function for the OSS delivery template enabled.
 	// +kubebuilder:validation:Optional
@@ -108,11 +107,11 @@ type ServiceSettingParameters struct {
 
 	// Reference to a Project in sls to populate deliverySlsProjectName.
 	// +kubebuilder:validation:Optional
-	DeliverySlsProjectNameRef *v1.NamespacedReference `json:"deliverySlsProjectNameRef,omitempty" tf:"-"`
+	DeliverySlsProjectNameRef *v2.NamespacedReference `json:"deliverySlsProjectNameRef,omitempty" tf:"-"`
 
 	// Selector for a Project in sls to populate deliverySlsProjectName.
 	// +kubebuilder:validation:Optional
-	DeliverySlsProjectNameSelector *v1.NamespacedSelector `json:"deliverySlsProjectNameSelector,omitempty" tf:"-"`
+	DeliverySlsProjectNameSelector *v2.NamespacedSelector `json:"deliverySlsProjectNameSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -139,8 +138,8 @@ type ServiceSettingSpec struct {
 
 // ServiceSettingStatus defines the observed state of ServiceSetting.
 type ServiceSettingStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ServiceSettingObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ServiceSettingObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

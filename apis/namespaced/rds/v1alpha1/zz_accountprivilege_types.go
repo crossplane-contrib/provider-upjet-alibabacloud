@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccountPrivilegeInitParameters struct {
@@ -23,11 +22,11 @@ type AccountPrivilegeInitParameters struct {
 
 	// Reference to a Account in rds to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameRef *v1.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
+	AccountNameRef *v2.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in rds to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameSelector *v1.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
+	AccountNameSelector *v2.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
 
 	// List of specified database name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Database
@@ -37,11 +36,11 @@ type AccountPrivilegeInitParameters struct {
 
 	// References to Database in rds to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesRefs []v1.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
+	DBNamesRefs []v2.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Database in rds to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesSelector *v1.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
+	DBNamesSelector *v2.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
 
 	// The Id of instance in which account belongs.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Instance
@@ -50,11 +49,11 @@ type AccountPrivilegeInitParameters struct {
 
 	// Reference to a Instance in rds to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The privilege of one account access database. Valid values:
 	Privilege *string `json:"privilege,omitempty" tf:"privilege,omitempty"`
@@ -89,11 +88,11 @@ type AccountPrivilegeParameters struct {
 
 	// Reference to a Account in rds to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameRef *v1.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
+	AccountNameRef *v2.NamespacedReference `json:"accountNameRef,omitempty" tf:"-"`
 
 	// Selector for a Account in rds to populate accountName.
 	// +kubebuilder:validation:Optional
-	AccountNameSelector *v1.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
+	AccountNameSelector *v2.NamespacedSelector `json:"accountNameSelector,omitempty" tf:"-"`
 
 	// List of specified database name.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Database
@@ -104,11 +103,11 @@ type AccountPrivilegeParameters struct {
 
 	// References to Database in rds to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesRefs []v1.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
+	DBNamesRefs []v2.NamespacedReference `json:"dbNamesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Database in rds to populate dbNames.
 	// +kubebuilder:validation:Optional
-	DBNamesSelector *v1.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
+	DBNamesSelector *v2.NamespacedSelector `json:"dbNamesSelector,omitempty" tf:"-"`
 
 	// The Id of instance in which account belongs.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/rds/v1alpha1.Instance
@@ -118,11 +117,11 @@ type AccountPrivilegeParameters struct {
 
 	// Reference to a Instance in rds to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.NamespacedReference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in rds to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.NamespacedSelector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The privilege of one account access database. Valid values:
 	// +kubebuilder:validation:Optional
@@ -153,8 +152,8 @@ type AccountPrivilegeSpec struct {
 
 // AccountPrivilegeStatus defines the observed state of AccountPrivilege.
 type AccountPrivilegeStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AccountPrivilegeObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AccountPrivilegeObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

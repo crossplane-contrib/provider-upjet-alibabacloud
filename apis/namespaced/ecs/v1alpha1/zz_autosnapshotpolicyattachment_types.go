@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AutoSnapshotPolicyAttachmentInitParameters struct {
@@ -22,11 +21,11 @@ type AutoSnapshotPolicyAttachmentInitParameters struct {
 
 	// Reference to a AutoSnapshotPolicy in ecs to populate autoSnapshotPolicyId.
 	// +kubebuilder:validation:Optional
-	AutoSnapshotPolicyIDRef *v1.NamespacedReference `json:"autoSnapshotPolicyIdRef,omitempty" tf:"-"`
+	AutoSnapshotPolicyIDRef *v2.NamespacedReference `json:"autoSnapshotPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a AutoSnapshotPolicy in ecs to populate autoSnapshotPolicyId.
 	// +kubebuilder:validation:Optional
-	AutoSnapshotPolicyIDSelector *v1.NamespacedSelector `json:"autoSnapshotPolicyIdSelector,omitempty" tf:"-"`
+	AutoSnapshotPolicyIDSelector *v2.NamespacedSelector `json:"autoSnapshotPolicyIdSelector,omitempty" tf:"-"`
 
 	// The ID of the disk.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Disk
@@ -34,11 +33,11 @@ type AutoSnapshotPolicyAttachmentInitParameters struct {
 
 	// Reference to a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 }
 
 type AutoSnapshotPolicyAttachmentObservation struct {
@@ -65,11 +64,11 @@ type AutoSnapshotPolicyAttachmentParameters struct {
 
 	// Reference to a AutoSnapshotPolicy in ecs to populate autoSnapshotPolicyId.
 	// +kubebuilder:validation:Optional
-	AutoSnapshotPolicyIDRef *v1.NamespacedReference `json:"autoSnapshotPolicyIdRef,omitempty" tf:"-"`
+	AutoSnapshotPolicyIDRef *v2.NamespacedReference `json:"autoSnapshotPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a AutoSnapshotPolicy in ecs to populate autoSnapshotPolicyId.
 	// +kubebuilder:validation:Optional
-	AutoSnapshotPolicyIDSelector *v1.NamespacedSelector `json:"autoSnapshotPolicyIdSelector,omitempty" tf:"-"`
+	AutoSnapshotPolicyIDSelector *v2.NamespacedSelector `json:"autoSnapshotPolicyIdSelector,omitempty" tf:"-"`
 
 	// The ID of the disk.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/namespaced/ecs/v1alpha1.Disk
@@ -78,11 +77,11 @@ type AutoSnapshotPolicyAttachmentParameters struct {
 
 	// Reference to a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in ecs to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -109,8 +108,8 @@ type AutoSnapshotPolicyAttachmentSpec struct {
 
 // AutoSnapshotPolicyAttachmentStatus defines the observed state of AutoSnapshotPolicyAttachment.
 type AutoSnapshotPolicyAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AutoSnapshotPolicyAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AutoSnapshotPolicyAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

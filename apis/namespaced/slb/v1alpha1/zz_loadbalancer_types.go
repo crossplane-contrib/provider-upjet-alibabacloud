@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type LoadBalancerInitParameters struct {
@@ -53,11 +52,11 @@ type LoadBalancerInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate masterZoneId.
 	// +kubebuilder:validation:Optional
-	MasterZoneIDRef *v1.NamespacedReference `json:"masterZoneIdRef,omitempty" tf:"-"`
+	MasterZoneIDRef *v2.NamespacedReference `json:"masterZoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate masterZoneId.
 	// +kubebuilder:validation:Optional
-	MasterZoneIDSelector *v1.NamespacedSelector `json:"masterZoneIdSelector,omitempty" tf:"-"`
+	MasterZoneIDSelector *v2.NamespacedSelector `json:"masterZoneIdSelector,omitempty" tf:"-"`
 
 	// The reason of modification protection. It's effective when modification_protection_status is ConsoleProtection.
 	ModificationProtectionReason *string `json:"modificationProtectionReason,omitempty" tf:"modification_protection_reason,omitempty"`
@@ -81,11 +80,11 @@ type LoadBalancerInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate slaveZoneId.
 	// +kubebuilder:validation:Optional
-	SlaveZoneIDRef *v1.NamespacedReference `json:"slaveZoneIdRef,omitempty" tf:"-"`
+	SlaveZoneIDRef *v2.NamespacedReference `json:"slaveZoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate slaveZoneId.
 	// +kubebuilder:validation:Optional
-	SlaveZoneIDSelector *v1.NamespacedSelector `json:"slaveZoneIdSelector,omitempty" tf:"-"`
+	SlaveZoneIDSelector *v2.NamespacedSelector `json:"slaveZoneIdSelector,omitempty" tf:"-"`
 
 	// The status of slb load balancer. Valid values: active and inactice. The system default value is active.
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
@@ -100,11 +99,11 @@ type LoadBalancerInitParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 }
 
 type LoadBalancerObservation struct {
@@ -223,11 +222,11 @@ type LoadBalancerParameters struct {
 
 	// Reference to a Vswitch in vpc to populate masterZoneId.
 	// +kubebuilder:validation:Optional
-	MasterZoneIDRef *v1.NamespacedReference `json:"masterZoneIdRef,omitempty" tf:"-"`
+	MasterZoneIDRef *v2.NamespacedReference `json:"masterZoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate masterZoneId.
 	// +kubebuilder:validation:Optional
-	MasterZoneIDSelector *v1.NamespacedSelector `json:"masterZoneIdSelector,omitempty" tf:"-"`
+	MasterZoneIDSelector *v2.NamespacedSelector `json:"masterZoneIdSelector,omitempty" tf:"-"`
 
 	// The reason of modification protection. It's effective when modification_protection_status is ConsoleProtection.
 	// +kubebuilder:validation:Optional
@@ -262,11 +261,11 @@ type LoadBalancerParameters struct {
 
 	// Reference to a Vswitch in vpc to populate slaveZoneId.
 	// +kubebuilder:validation:Optional
-	SlaveZoneIDRef *v1.NamespacedReference `json:"slaveZoneIdRef,omitempty" tf:"-"`
+	SlaveZoneIDRef *v2.NamespacedReference `json:"slaveZoneIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate slaveZoneId.
 	// +kubebuilder:validation:Optional
-	SlaveZoneIDSelector *v1.NamespacedSelector `json:"slaveZoneIdSelector,omitempty" tf:"-"`
+	SlaveZoneIDSelector *v2.NamespacedSelector `json:"slaveZoneIdSelector,omitempty" tf:"-"`
 
 	// The status of slb load balancer. Valid values: active and inactice. The system default value is active.
 	// +kubebuilder:validation:Optional
@@ -284,11 +283,11 @@ type LoadBalancerParameters struct {
 
 	// Reference to a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDRef *v1.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
+	VswitchIDRef *v2.NamespacedReference `json:"vswitchIdRef,omitempty" tf:"-"`
 
 	// Selector for a Vswitch in vpc to populate vswitchId.
 	// +kubebuilder:validation:Optional
-	VswitchIDSelector *v1.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
+	VswitchIDSelector *v2.NamespacedSelector `json:"vswitchIdSelector,omitempty" tf:"-"`
 }
 
 // LoadBalancerSpec defines the desired state of LoadBalancer
@@ -310,8 +309,8 @@ type LoadBalancerSpec struct {
 
 // LoadBalancerStatus defines the observed state of LoadBalancer.
 type LoadBalancerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        LoadBalancerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               LoadBalancerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

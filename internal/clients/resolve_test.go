@@ -8,7 +8,7 @@ import (
 	"context"
 	"testing"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -34,10 +34,10 @@ func credentialsSecret(namespace, accessKey string) *corev1.Secret {
 
 func secretCredentials(namespace string) v1beta1.ProviderCredentials {
 	return v1beta1.ProviderCredentials{
-		Source: xpv1.CredentialsSourceSecret,
-		CommonCredentialSelectors: xpv1.CommonCredentialSelectors{
-			SecretRef: &xpv1.SecretKeySelector{
-				SecretReference: xpv1.SecretReference{Name: "creds", Namespace: namespace},
+		Source: xpv2.CredentialsSourceSecret,
+		CommonCredentialSelectors: xpv2.CommonCredentialSelectors{
+			SecretRef: &xpv2.SecretKeySelector{
+				SecretReference: xpv2.SecretReference{Name: "creds", Namespace: namespace},
 				Key:             "credentials",
 			},
 		},
@@ -50,13 +50,13 @@ func secretCredentials(namespace string) v1beta1.ProviderCredentials {
 func TestResolveModernSecretNamespace(t *testing.T) {
 	cases := map[string]struct {
 		reason    string
-		ref       *xpv1.ProviderConfigReference
+		ref       *xpv2.ProviderConfigReference
 		config    runtime.Object
 		wantKeyID string
 	}{
 		"ClusterProviderConfig": {
 			reason: "A ClusterProviderConfig is shared across namespaces, so the secret should be read from the namespace its reference names.",
-			ref:    &xpv1.ProviderConfigReference{Kind: v1beta1.ClusterProviderConfigKind, Name: "default"},
+			ref:    &xpv2.ProviderConfigReference{Kind: v1beta1.ClusterProviderConfigKind, Name: "default"},
 			config: &v1beta1.ClusterProviderConfig{
 				ObjectMeta: metav1.ObjectMeta{Name: "default"},
 				Spec:       v1beta1.ProviderConfigSpec{Credentials: secretCredentials(sharedNamespace)},
@@ -65,7 +65,7 @@ func TestResolveModernSecretNamespace(t *testing.T) {
 		},
 		"NamespacedProviderConfig": {
 			reason: "A namespaced ProviderConfig's secret reference is local, so the secret should be read from the MR's namespace whatever the reference names.",
-			ref:    &xpv1.ProviderConfigReference{Kind: v1beta1.ProviderConfigKind, Name: "default"},
+			ref:    &xpv2.ProviderConfigReference{Kind: v1beta1.ProviderConfigKind, Name: "default"},
 			config: &v1beta1.ProviderConfig{
 				ObjectMeta: metav1.ObjectMeta{Name: "default", Namespace: mrNamespace},
 				Spec:       v1beta1.ProviderConfigSpec{Credentials: secretCredentials(sharedNamespace)},

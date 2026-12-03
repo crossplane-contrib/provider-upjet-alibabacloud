@@ -10,8 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ListenerAclAttachmentInitParameters struct {
@@ -22,11 +21,11 @@ type ListenerAclAttachmentInitParameters struct {
 
 	// Reference to a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDRef *v1.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
+	ACLIDRef *v2.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
 
 	// Selector for a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDSelector *v1.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
+	ACLIDSelector *v2.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
 
 	// Access control type:
 	ACLType *string `json:"aclType,omitempty" tf:"acl_type,omitempty"`
@@ -37,11 +36,11 @@ type ListenerAclAttachmentInitParameters struct {
 
 	// Reference to a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 }
 
 type ListenerAclAttachmentObservation struct {
@@ -71,11 +70,11 @@ type ListenerAclAttachmentParameters struct {
 
 	// Reference to a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDRef *v1.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
+	ACLIDRef *v2.NamespacedReference `json:"aclIdRef,omitempty" tf:"-"`
 
 	// Selector for a Acl in alb to populate aclId.
 	// +kubebuilder:validation:Optional
-	ACLIDSelector *v1.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
+	ACLIDSelector *v2.NamespacedSelector `json:"aclIdSelector,omitempty" tf:"-"`
 
 	// Access control type:
 	// +kubebuilder:validation:Optional
@@ -88,11 +87,11 @@ type ListenerAclAttachmentParameters struct {
 
 	// Reference to a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a Listener in alb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
@@ -119,8 +118,8 @@ type ListenerAclAttachmentSpec struct {
 
 // ListenerAclAttachmentStatus defines the observed state of ListenerAclAttachment.
 type ListenerAclAttachmentStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ListenerAclAttachmentObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ListenerAclAttachmentObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
