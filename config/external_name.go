@@ -82,7 +82,6 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"alicloud_cr_ee_sync_rule":                config.IdentifierFromProvider,
 	"alicloud_cr_endpoint_acl_policy":         config.IdentifierFromProvider,
 	"alicloud_cr_namespace":                   config.IdentifierFromProvider,
-	"alicloud_cr_repo":                        config.IdentifierFromProvider,
 	"alicloud_cr_scan_rule":                   config.IdentifierFromProvider,
 	"alicloud_cr_storage_domain_routing_rule": config.IdentifierFromProvider,
 	"alicloud_cr_vpc_endpoint_linked_vpc":     config.IdentifierFromProvider,

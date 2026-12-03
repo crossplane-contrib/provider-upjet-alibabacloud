@@ -89,15 +89,6 @@ func (l *RegistryNamespaceList) GetItems() []resource.Managed {
 	return items
 }
 
-// GetItems of this RepoList.
-func (l *RepoList) GetItems() []resource.Managed {
-	items := make([]resource.Managed, len(l.Items))
-	for i := range l.Items {
-		items[i] = &l.Items[i]
-	}
-	return items
-}
-
 // GetItems of this ScanRuleList.
 func (l *ScanRuleList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

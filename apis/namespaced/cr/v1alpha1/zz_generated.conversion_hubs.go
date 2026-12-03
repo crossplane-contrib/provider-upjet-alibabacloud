@@ -34,9 +34,6 @@ func (tr *EndpointACLPolicy) Hub() {}
 func (tr *RegistryNamespace) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *Repo) Hub() {}
-
-// Hub marks this type as a conversion hub.
 func (tr *ScanRule) Hub() {}
 
 // Hub marks this type as a conversion hub.
