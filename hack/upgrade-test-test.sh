@@ -170,10 +170,10 @@ EOF
 check "both scopes map to their service, and other kinds are skipped" \
   [ "$(packages "${STUB_DIR}/example.yaml" | tr '\n' ' ')" = "provider-family-alibabacloud provider-alibabacloud-ecs provider-alibabacloud-vpc " ]
 check "the longest uptest timeout wins" [ "$(ready_timeout "${STUB_DIR}/example.yaml")" = 3600 ]
-check "the timeout is at least 2400s" [ "$(ready_timeout examples/vpc/v1alpha1/vpc.yaml)" = 2400 ]
+check "the timeout is at least 2400s" [ "$(ready_timeout examples/cluster/vpc/v1alpha1/vpc.yaml)" = 2400 ]
 
 start examples
-check "a curated example is accepted" bash -c "source hack/upgrade-test.sh; check_examples examples/vpc/v1alpha1/vpc.yaml"
+check "a curated example is accepted" bash -c "source hack/upgrade-test.sh; check_examples examples/cluster/vpc/v1alpha1/vpc.yaml"
 check "a generated example is rejected" bash -c "source hack/upgrade-test.sh; ! (check_examples examples-generated/vpc/v1alpha1/vpc.yaml) 2>/dev/null"
 mkdir -p "${ROOT}/examples/.upgrade-test-fixture"
 trap 'rm -rf "${WORK}" "${ROOT}/examples/.upgrade-test-fixture"' EXIT

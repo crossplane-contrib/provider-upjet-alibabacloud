@@ -19,7 +19,7 @@ on:
         type: string
         required: true
       examples:
-        description: "Comma-separated curated example files, such as examples/vpc/v1alpha1/vswitch.yaml. Keep it to a few: each one creates real resources"
+        description: "Comma-separated curated example files, such as examples/cluster/vpc/v1alpha1/vswitch.yaml. Keep it to a few: each one creates real resources"
         type: string
         required: true
       activate:
@@ -152,7 +152,7 @@ jobs:
         run: |
           eval "$(make --no-print-directory build.vars)"
           ${KUBECTL} delete managed -A --all --wait=false || true
-          hook=examples/alb/v1alpha1/testhooks/delete-security-team-groups.sh
+          hook=examples/cluster/alb/v1alpha1/testhooks/delete-security-team-groups.sh
           if [ -x "${hook}" ]; then
             KUBECTL="${KUBECTL}" "${hook}" || true
           fi
