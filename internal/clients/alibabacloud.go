@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/fieldpath"
@@ -65,6 +66,9 @@ func TerraformSetupBuilder(tfProvider *schema.Provider) terraform.SetupFn {
 			return ps, err
 		}
 		if validateErr := validateProviderConfig(pcSpec, creds); validateErr != nil {
+			return ps, errors.Wrap(validateErr, errInvalidProviderConfig)
+		}
+		if validateErr := validateEndpoints(pcSpec, endpointKeys(tfProvider)); validateErr != nil {
 			return ps, errors.Wrap(validateErr, errInvalidProviderConfig)
 		}
 
@@ -176,6 +180,7 @@ func legacySpecToModern(in *clusterv1beta1.ProviderConfigSpec) *namespacedv1beta
 			Source:                    in.Credentials.Source,
 			CommonCredentialSelectors: in.Credentials.CommonCredentialSelectors,
 		},
+		Endpoints: in.Endpoints,
 	}
 	if in.AssumeRole != nil {
 		out.AssumeRole = &namespacedv1beta1.AssumeRoleOptions{
@@ -238,7 +243,13 @@ func buildProviderConfiguration(region string, creds map[string]any, pc *namespa
 	cfg := terraform.ProviderConfiguration{
 		"region": region,
 	}
-	cfg["endpoints"] = []any{endpointSeeds(region)}
+	endpoints := endpointSeeds(region)
+	if pc != nil {
+		for k, v := range pc.Endpoints {
+			endpoints[k] = v
+		}
+	}
+	cfg["endpoints"] = []any{endpoints}
 	for _, key := range providerCredentialKeys {
 		v, ok := creds[key]
 		if !ok {
@@ -256,6 +267,47 @@ func buildProviderConfiguration(region string, creds map[string]any, pc *namespa
 		cfg["assume_role_with_oidc"] = []any{assumeRoleWithOIDCConfiguration(pc.AssumeRoleWithOIDC)}
 	}
 	return cfg
+}
+
+// endpointKeys returns the keys the Terraform provider's endpoints block
+// accepts.
+func endpointKeys(p *schema.Provider) map[string]bool {
+	keys := map[string]bool{}
+	s, ok := p.Schema["endpoints"]
+	if !ok {
+		return keys
+	}
+	r, ok := s.Elem.(*schema.Resource)
+	if !ok {
+		return keys
+	}
+	for k := range r.Schema {
+		keys[k] = true
+	}
+	return keys
+}
+
+// validateEndpoints rejects spec.endpoints keys the Terraform provider does not
+// know, and empty values. The provider would otherwise fail to configure on
+// every reconcile with a less specific error.
+func validateEndpoints(pc *namespacedv1beta1.ProviderConfigSpec, known map[string]bool) error {
+	if pc == nil {
+		return nil
+	}
+	var unknown []string
+	for k, v := range pc.Endpoints {
+		if strings.TrimSpace(v) == "" {
+			return errors.Errorf("spec.endpoints.%s must not be empty", k)
+		}
+		if !known[k] {
+			unknown = append(unknown, k)
+		}
+	}
+	if len(unknown) > 0 {
+		sort.Strings(unknown)
+		return errors.Errorf("spec.endpoints has unknown keys %s; keys are the Terraform provider's endpoint names, such as vpc, slb, log or location", strings.Join(unknown, ", "))
+	}
+	return nil
 }
 
 // locationReadonlyEndpoint is the Location service endpoint served from
