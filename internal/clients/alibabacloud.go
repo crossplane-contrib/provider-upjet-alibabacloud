@@ -81,8 +81,24 @@ func TerraformSetupBuilder(tfProvider *schema.Provider) terraform.SetupFn {
 
 // resolveProviderConfig resolves the ProviderConfig a managed resource
 // references, tracks its usage, and returns its spec normalised to the modern
-// (namespaced API group) type so that everything downstream operates on one
-// type regardless of which of the three provider config kinds was referenced.
+// (namespaced API group) type, together with the credentials it points at.
+func resolveProviderConfig(ctx context.Context, c client.Client, mg resource.Managed) (*namespacedv1beta1.ProviderConfigSpec, map[string]any, error) {
+	spec, secretNamespace, err := getProviderConfig(ctx, c, mg, true)
+	if err != nil {
+		return nil, nil, err
+	}
+	creds, err := extractCredentials(ctx, c, spec, secretNamespace)
+	return spec, creds, err
+}
+
+// getProviderConfig returns the spec of the provider config a managed resource
+// references, normalised to the modern (namespaced API group) type so that
+// everything downstream operates on one type regardless of which of the three
+// provider config kinds was referenced. It also returns the namespace the
+// spec's credentials secret reference resolves in; empty keeps the namespace
+// the spec names. With track set, it first records the resource's usage of the
+// config. The diff server reads configs from a request's object store, where
+// there is no usage to track.
 //
 // crossplane-runtime v2 splits resource.Managed into LegacyManaged, whose
 // providerConfigRef is untyped and always names a ProviderConfig in the legacy
@@ -90,81 +106,74 @@ func TerraformSetupBuilder(tfProvider *schema.Provider) terraform.SetupFn {
 // namespaced ProviderConfig or a cluster-scoped ClusterProviderConfig in the
 // modern group. Legacy MRs must only resolve legacy configs and modern MRs only
 // modern ones, so the two paths are kept deliberately separate.
-func resolveProviderConfig(ctx context.Context, c client.Client, mg resource.Managed) (*namespacedv1beta1.ProviderConfigSpec, map[string]any, error) {
+func getProviderConfig(ctx context.Context, c client.Client, mg resource.Managed, track bool) (*namespacedv1beta1.ProviderConfigSpec, string, error) {
 	switch managed := mg.(type) {
 	case resource.LegacyManaged: //nolint:staticcheck // cluster-scoped MRs are legacy by definition
-		return resolveLegacy(ctx, c, managed)
+		return getLegacyProviderConfig(ctx, c, managed, track)
 	case resource.ModernManaged:
-		return resolveModern(ctx, c, managed)
+		return getModernProviderConfig(ctx, c, managed, track)
 	default:
-		return nil, nil, errors.New(errNotManaged)
+		return nil, "", errors.New(errNotManaged)
 	}
 }
 
-func resolveLegacy(ctx context.Context, c client.Client, mg resource.LegacyManaged) (*namespacedv1beta1.ProviderConfigSpec, map[string]any, error) { //nolint:staticcheck // see resolveProviderConfig
+func getLegacyProviderConfig(ctx context.Context, c client.Client, mg resource.LegacyManaged, track bool) (*namespacedv1beta1.ProviderConfigSpec, string, error) { //nolint:staticcheck // see getProviderConfig
 	configRef := mg.GetProviderConfigReference()
 	if configRef == nil {
-		return nil, nil, errors.New(errNoProviderConfig)
+		return nil, "", errors.New(errNoProviderConfig)
 	}
 
-	t := resource.NewLegacyProviderConfigUsageTracker(c, &clusterv1beta1.ProviderConfigUsage{}) //nolint:staticcheck // legacy PCU carries an untyped reference
-	if err := t.Track(ctx, mg); err != nil {
-		return nil, nil, errors.Wrap(err, errTrackUsage)
+	if track {
+		t := resource.NewLegacyProviderConfigUsageTracker(c, &clusterv1beta1.ProviderConfigUsage{}) //nolint:staticcheck // legacy PCU carries an untyped reference
+		if err := t.Track(ctx, mg); err != nil {
+			return nil, "", errors.Wrap(err, errTrackUsage)
+		}
 	}
 
 	pc := &clusterv1beta1.ProviderConfig{}
 	if err := c.Get(ctx, types.NamespacedName{Name: configRef.Name}, pc); err != nil {
-		return nil, nil, errors.Wrap(err, errGetProviderConfig)
+		return nil, "", errors.Wrap(err, errGetProviderConfig)
 	}
-
-	spec := legacySpecToModern(&pc.Spec)
-	creds, err := extractCredentials(ctx, c, spec, "")
-	return spec, creds, err
+	return legacySpecToModern(&pc.Spec), "", nil
 }
 
-func resolveModern(ctx context.Context, c client.Client, mg resource.ModernManaged) (*namespacedv1beta1.ProviderConfigSpec, map[string]any, error) {
+func getModernProviderConfig(ctx context.Context, c client.Client, mg resource.ModernManaged, track bool) (*namespacedv1beta1.ProviderConfigSpec, string, error) {
 	configRef := mg.GetProviderConfigReference()
 	if configRef == nil {
-		return nil, nil, errors.New(errNoProviderConfig)
+		return nil, "", errors.New(errNoProviderConfig)
 	}
 
-	t := resource.NewProviderConfigUsageTracker(c, &namespacedv1beta1.ProviderConfigUsage{})
-	if err := t.Track(ctx, mg); err != nil {
-		return nil, nil, errors.Wrap(err, errTrackUsage)
+	if track {
+		t := resource.NewProviderConfigUsageTracker(c, &namespacedv1beta1.ProviderConfigUsage{})
+		if err := t.Track(ctx, mg); err != nil {
+			return nil, "", errors.Wrap(err, errTrackUsage)
+		}
 	}
 
-	var spec *namespacedv1beta1.ProviderConfigSpec
-	// secretNamespace overrides the namespace of the credentials secret
-	// reference; empty keeps the namespace the config's spec names.
-	var secretNamespace string
 	switch configRef.Kind {
 	case namespacedv1beta1.ProviderConfigKind:
 		pc := &namespacedv1beta1.ProviderConfig{}
 		// A namespaced ProviderConfig is always read from the MR's own
 		// namespace; there is no cross-namespace reference.
 		if err := c.Get(ctx, types.NamespacedName{Name: configRef.Name, Namespace: mg.GetNamespace()}, pc); err != nil {
-			return nil, nil, errors.Wrap(err, errGetProviderConfig)
+			return nil, "", errors.Wrap(err, errGetProviderConfig)
 		}
-		spec = &pc.Spec
 		// Its secret references are local too: they resolve in the
 		// ProviderConfig's (and so the MR's) namespace, whatever namespace
 		// the manifest carries.
-		secretNamespace = mg.GetNamespace()
+		return &pc.Spec, mg.GetNamespace(), nil
 	case namespacedv1beta1.ClusterProviderConfigKind:
 		pc := &namespacedv1beta1.ClusterProviderConfig{}
 		if err := c.Get(ctx, types.NamespacedName{Name: configRef.Name}, pc); err != nil {
-			return nil, nil, errors.Wrap(err, errGetProviderConfig)
+			return nil, "", errors.Wrap(err, errGetProviderConfig)
 		}
-		spec = &pc.Spec
 		// A ClusterProviderConfig is shared by MRs in every namespace, so its
 		// secret reference must name the secret's namespace, and that is used
 		// as is.
+		return &pc.Spec, "", nil
 	default:
-		return nil, nil, errors.Errorf("%s: %q", errUnknownPCKind, configRef.Kind)
+		return nil, "", errors.Errorf("%s: %q", errUnknownPCKind, configRef.Kind)
 	}
-
-	creds, err := extractCredentials(ctx, c, spec, secretNamespace)
-	return spec, creds, err
 }
 
 // legacySpecToModern converts a legacy cluster-scoped ProviderConfig spec to
