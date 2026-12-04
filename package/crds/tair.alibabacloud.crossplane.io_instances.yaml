@@ -3,7 +3,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.16.5
+    controller-gen.kubebuilder.io/version: v0.20.1
   name: instances.tair.alibabacloud.crossplane.io
 spec:
   group: tair.alibabacloud.crossplane.io
@@ -73,6 +73,45 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  additionalBandwidth:
+                    description: 'The additional bandwidth to add to each data shard
+                      of the instance. Unit: MB/s. Setting this block adjusts the
+                      shard bandwidth to the specification default plus the configured
+                      value, which also changes the total bandwidth of the instance.
+                      See additional_bandwidth below. Removing a block does not release
+                      the purchased bandwidth of that shard; set its bandwidth to
+                      0 explicitly to release it. NOTE: The additional bandwidth is
+                      purchased for a limited order duration (the API default is 1
+                      day) and must be renewed with the RenewAdditionalBandwidth operation
+                      before it expires; this resource does not manage the renewal
+                      or the order duration. The additional bandwidth is charged on
+                      a pay-as-you-go basis.'
+                    items:
+                      properties:
+                        bandwidth:
+                          description: 'The additional bandwidth to add. Unit: MB/s.
+                            Must be set in every additional_bandwidth block; a block
+                            without it is rejected. Valid values: non-negative integers.
+                            The maximum value is 6 times the default bandwidth of
+                            the instance (or shard) specification, capped at 192 MB/s.
+                            Set to 0 to release the additional bandwidth purchased
+                            for the shard.'
+                          type: number
+                        nodeId:
+                          description: The data shard whose bandwidth is adjusted.
+                            Use the shard node name (r-xxx-db-0, the InsName reported
+                            by the DescribeRoleZoneInfo operation) or its full topology
+                            ID (r-xxx-db-0#123456); a suffix such as db-0 is also
+                            accepted when exactly one data shard of the instance ends
+                            with it. Required on cluster and read/write splitting
+                            instances, and each data shard can be configured at most
+                            once. A standard instance takes bandwidth alone and must
+                            leave this argument unset, because EnableAdditionalBandwidth
+                            only accepts NodeId for the cluster and read/write splitting
+                            architectures.
+                          type: string
+                      type: object
+                    type: array
                   autoRenew:
                     description: 'Whether to renewal a KVStore DBInstance automatically
                       or not. It is valid when payment_type is PrePaid. Default value:
@@ -106,6 +145,13 @@ spec:
                       of shard_count in the instance, and if the instance is a read/write
                       splitting instance, bandwidth cannot be set.'
                     type: number
+                  bandwidthBurst:
+                    description: Specifies whether to enable Elastic Burst for the
+                      instance. After it is enabled, the instance can temporarily
+                      burst beyond the default bandwidth limit during bandwidth auto
+                      scaling. The additional bandwidth is charged on a pay-as-you-go
+                      basis.
+                    type: boolean
                   businessInfo:
                     description: The ID of the event or the business information.
                     type: string
@@ -176,6 +222,12 @@ spec:
                   globalInstanceId:
                     description: The ID of distributed cache.
                     type: string
+                  globalSecurityGroupList:
+                    description: The list of Global Security Group Ids.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   instanceClass:
                     description: |-
                       Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud_kvstore_instance_classes
@@ -369,9 +421,9 @@ spec:
                         type: object
                     type: object
                   secondaryZoneId:
-                    description: |-
-                      The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
-                      -> NOTE: If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
+                    description: The ID of the secondary zone to which you want to
+                      migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore)
+                      Classic Instance.
                     type: string
                   securityGroupId:
                     description: The ID of security groups. Separate multiple security
@@ -473,14 +525,14 @@ spec:
                       shards. NOTE: From version 1.216.0, shard_count can be modified.'
                     type: number
                   slaveReadOnlyCount:
-                    description: |-
-                      The number of read replicas in the secondary zone. NOTE:: When you create a multi-zone read/write splitting instance, you must specify both secondary_zone_id and slave_read_only_count.
-                      -> NOTE: The sum of read_only_count and slave_read_only_count cannot be greater than 9.
+                    description: 'The number of read replicas in the secondary zone.
+                      NOTE:: When you create a multi-zone read/write splitting instance,
+                      you must specify both secondary_zone_id and slave_read_only_count.'
                     type: number
                   slaveReplicaCount:
-                    description: |-
-                      The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
-                      -> NOTE: replica_count/slave_replica_count (replica nodes) and read_only_count/slave_read_only_count (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
+                    description: The number of replica nodes in the secondary zone.
+                      If not specified, the value is assigned by the system based
+                      on the instance architecture.
                     type: number
                   srcdbInstanceId:
                     description: The ID of the source instance.
@@ -602,6 +654,45 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  additionalBandwidth:
+                    description: 'The additional bandwidth to add to each data shard
+                      of the instance. Unit: MB/s. Setting this block adjusts the
+                      shard bandwidth to the specification default plus the configured
+                      value, which also changes the total bandwidth of the instance.
+                      See additional_bandwidth below. Removing a block does not release
+                      the purchased bandwidth of that shard; set its bandwidth to
+                      0 explicitly to release it. NOTE: The additional bandwidth is
+                      purchased for a limited order duration (the API default is 1
+                      day) and must be renewed with the RenewAdditionalBandwidth operation
+                      before it expires; this resource does not manage the renewal
+                      or the order duration. The additional bandwidth is charged on
+                      a pay-as-you-go basis.'
+                    items:
+                      properties:
+                        bandwidth:
+                          description: 'The additional bandwidth to add. Unit: MB/s.
+                            Must be set in every additional_bandwidth block; a block
+                            without it is rejected. Valid values: non-negative integers.
+                            The maximum value is 6 times the default bandwidth of
+                            the instance (or shard) specification, capped at 192 MB/s.
+                            Set to 0 to release the additional bandwidth purchased
+                            for the shard.'
+                          type: number
+                        nodeId:
+                          description: The data shard whose bandwidth is adjusted.
+                            Use the shard node name (r-xxx-db-0, the InsName reported
+                            by the DescribeRoleZoneInfo operation) or its full topology
+                            ID (r-xxx-db-0#123456); a suffix such as db-0 is also
+                            accepted when exactly one data shard of the instance ends
+                            with it. Required on cluster and read/write splitting
+                            instances, and each data shard can be configured at most
+                            once. A standard instance takes bandwidth alone and must
+                            leave this argument unset, because EnableAdditionalBandwidth
+                            only accepts NodeId for the cluster and read/write splitting
+                            architectures.
+                          type: string
+                      type: object
+                    type: array
                   autoRenew:
                     description: 'Whether to renewal a KVStore DBInstance automatically
                       or not. It is valid when payment_type is PrePaid. Default value:
@@ -635,6 +726,13 @@ spec:
                       of shard_count in the instance, and if the instance is a read/write
                       splitting instance, bandwidth cannot be set.'
                     type: number
+                  bandwidthBurst:
+                    description: Specifies whether to enable Elastic Burst for the
+                      instance. After it is enabled, the instance can temporarily
+                      burst beyond the default bandwidth limit during bandwidth auto
+                      scaling. The additional bandwidth is charged on a pay-as-you-go
+                      basis.
+                    type: boolean
                   businessInfo:
                     description: The ID of the event or the business information.
                     type: string
@@ -705,6 +803,12 @@ spec:
                   globalInstanceId:
                     description: The ID of distributed cache.
                     type: string
+                  globalSecurityGroupList:
+                    description: The list of Global Security Group Ids.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   instanceClass:
                     description: |-
                       Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. It can be retrieved by data source alicloud_kvstore_instance_classes
@@ -894,9 +998,9 @@ spec:
                         type: object
                     type: object
                   secondaryZoneId:
-                    description: |-
-                      The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
-                      -> NOTE: If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
+                    description: The ID of the secondary zone to which you want to
+                      migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore)
+                      Classic Instance.
                     type: string
                   securityGroupId:
                     description: The ID of security groups. Separate multiple security
@@ -998,14 +1102,14 @@ spec:
                       shards. NOTE: From version 1.216.0, shard_count can be modified.'
                     type: number
                   slaveReadOnlyCount:
-                    description: |-
-                      The number of read replicas in the secondary zone. NOTE:: When you create a multi-zone read/write splitting instance, you must specify both secondary_zone_id and slave_read_only_count.
-                      -> NOTE: The sum of read_only_count and slave_read_only_count cannot be greater than 9.
+                    description: 'The number of read replicas in the secondary zone.
+                      NOTE:: When you create a multi-zone read/write splitting instance,
+                      you must specify both secondary_zone_id and slave_read_only_count.'
                     type: number
                   slaveReplicaCount:
-                    description: |-
-                      The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
-                      -> NOTE: replica_count/slave_replica_count (replica nodes) and read_only_count/slave_read_only_count (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
+                    description: The number of replica nodes in the secondary zone.
+                      If not specified, the value is assigned by the system based
+                      on the instance architecture.
                     type: number
                   srcdbInstanceId:
                     description: The ID of the source instance.
@@ -1180,93 +1284,12 @@ spec:
                 required:
                 - name
                 type: object
-              publishConnectionDetailsTo:
-                description: |-
-                  PublishConnectionDetailsTo specifies the connection secret config which
-                  contains a name, metadata and a reference to secret store config to
-                  which any connection details for this managed resource should be written.
-                  Connection details frequently include the endpoint, username,
-                  and password required to connect to the managed resource.
-                properties:
-                  configRef:
-                    default:
-                      name: default
-                    description: |-
-                      SecretStoreConfigRef specifies which secret store config should be used
-                      for this ConnectionSecret.
-                    properties:
-                      name:
-                        description: Name of the referenced object.
-                        type: string
-                      policy:
-                        description: Policies for referencing.
-                        properties:
-                          resolution:
-                            default: Required
-                            description: |-
-                              Resolution specifies whether resolution of this reference is required.
-                              The default is 'Required', which means the reconcile will fail if the
-                              reference cannot be resolved. 'Optional' means this reference will be
-                              a no-op if it cannot be resolved.
-                            enum:
-                            - Required
-                            - Optional
-                            type: string
-                          resolve:
-                            description: |-
-                              Resolve specifies when this reference should be resolved. The default
-                              is 'IfNotPresent', which will attempt to resolve the reference only when
-                              the corresponding field is not present. Use 'Always' to resolve the
-                              reference on every reconcile.
-                            enum:
-                            - Always
-                            - IfNotPresent
-                            type: string
-                        type: object
-                    required:
-                    - name
-                    type: object
-                  metadata:
-                    description: Metadata is the metadata for connection secret.
-                    properties:
-                      annotations:
-                        additionalProperties:
-                          type: string
-                        description: |-
-                          Annotations are the annotations to be added to connection secret.
-                          - For Kubernetes secrets, this will be used as "metadata.annotations".
-                          - It is up to Secret Store implementation for others store types.
-                        type: object
-                      labels:
-                        additionalProperties:
-                          type: string
-                        description: |-
-                          Labels are the labels/tags to be added to connection secret.
-                          - For Kubernetes secrets, this will be used as "metadata.labels".
-                          - It is up to Secret Store implementation for others store types.
-                        type: object
-                      type:
-                        description: |-
-                          Type is the SecretType for the connection secret.
-                          - Only valid for Kubernetes Secret Stores.
-                        type: string
-                    type: object
-                  name:
-                    description: Name is the name of the connection secret.
-                    type: string
-                required:
-                - name
-                type: object
               writeConnectionSecretToRef:
                 description: |-
                   WriteConnectionSecretToReference specifies the namespace and name of a
                   Secret to which any connection details for this managed resource should
                   be written. Connection details frequently include the endpoint, username,
                   and password required to connect to the managed resource.
-                  This field is planned to be replaced in a future release in favor of
-                  PublishConnectionDetailsTo. Currently, both could be set independently
-                  and connection details would be published to both without affecting
-                  each other.
                 properties:
                   name:
                     description: Name of the secret.
@@ -1286,6 +1309,45 @@ spec:
             properties:
               atProvider:
                 properties:
+                  additionalBandwidth:
+                    description: 'The additional bandwidth to add to each data shard
+                      of the instance. Unit: MB/s. Setting this block adjusts the
+                      shard bandwidth to the specification default plus the configured
+                      value, which also changes the total bandwidth of the instance.
+                      See additional_bandwidth below. Removing a block does not release
+                      the purchased bandwidth of that shard; set its bandwidth to
+                      0 explicitly to release it. NOTE: The additional bandwidth is
+                      purchased for a limited order duration (the API default is 1
+                      day) and must be renewed with the RenewAdditionalBandwidth operation
+                      before it expires; this resource does not manage the renewal
+                      or the order duration. The additional bandwidth is charged on
+                      a pay-as-you-go basis.'
+                    items:
+                      properties:
+                        bandwidth:
+                          description: 'The additional bandwidth to add. Unit: MB/s.
+                            Must be set in every additional_bandwidth block; a block
+                            without it is rejected. Valid values: non-negative integers.
+                            The maximum value is 6 times the default bandwidth of
+                            the instance (or shard) specification, capped at 192 MB/s.
+                            Set to 0 to release the additional bandwidth purchased
+                            for the shard.'
+                          type: number
+                        nodeId:
+                          description: The data shard whose bandwidth is adjusted.
+                            Use the shard node name (r-xxx-db-0, the InsName reported
+                            by the DescribeRoleZoneInfo operation) or its full topology
+                            ID (r-xxx-db-0#123456); a suffix such as db-0 is also
+                            accepted when exactly one data shard of the instance ends
+                            with it. Required on cluster and read/write splitting
+                            instances, and each data shard can be configured at most
+                            once. A standard instance takes bandwidth alone and must
+                            leave this argument unset, because EnableAdditionalBandwidth
+                            only accepts NodeId for the cluster and read/write splitting
+                            architectures.
+                          type: string
+                      type: object
+                    type: array
                   autoRenew:
                     description: 'Whether to renewal a KVStore DBInstance automatically
                       or not. It is valid when payment_type is PrePaid. Default value:
@@ -1319,8 +1381,24 @@ spec:
                       of shard_count in the instance, and if the instance is a read/write
                       splitting instance, bandwidth cannot be set.'
                     type: number
+                  bandwidthBurst:
+                    description: Specifies whether to enable Elastic Burst for the
+                      instance. After it is enabled, the instance can temporarily
+                      burst beyond the default bandwidth limit during bandwidth auto
+                      scaling. The additional bandwidth is charged on a pay-as-you-go
+                      basis.
+                    type: boolean
                   businessInfo:
                     description: The ID of the event or the business information.
+                    type: string
+                  caCertCommonName:
+                    description: 'The common name of the CA certificate. NOTE: This
+                      is a best-effort attribute and may be empty when the upstream
+                      API does not return it.'
+                    type: string
+                  caCertDownloadUrl:
+                    description: The download URL of the CA certificate. This attribute
+                      is populated when ssl_enable is set to Enable.
                     type: string
                   capacity:
                     description: 'The storage capacity of the KVStore DBInstance.
@@ -1399,6 +1477,12 @@ spec:
                   globalInstanceId:
                     description: The ID of distributed cache.
                     type: string
+                  globalSecurityGroupList:
+                    description: The list of Global Security Group Ids.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   id:
                     description: The ID of KVStore DBInstance.
                     type: string
@@ -1498,9 +1582,9 @@ spec:
                       is completed, in the format: acs:ram::$accountID:role/$roleName.'
                     type: string
                   secondaryZoneId:
-                    description: |-
-                      The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
-                      -> NOTE: If you specify this parameter, the master node and replica node of the instance can be deployed in different zones and disaster recovery is implemented across zones. The instance can withstand failures in data centers.
+                    description: The ID of the secondary zone to which you want to
+                      migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore)
+                      Classic Instance.
                     type: string
                   securityGroupId:
                     description: The ID of security groups. Separate multiple security
@@ -1528,14 +1612,14 @@ spec:
                       shards. NOTE: From version 1.216.0, shard_count can be modified.'
                     type: number
                   slaveReadOnlyCount:
-                    description: |-
-                      The number of read replicas in the secondary zone. NOTE:: When you create a multi-zone read/write splitting instance, you must specify both secondary_zone_id and slave_read_only_count.
-                      -> NOTE: The sum of read_only_count and slave_read_only_count cannot be greater than 9.
+                    description: 'The number of read replicas in the secondary zone.
+                      NOTE:: When you create a multi-zone read/write splitting instance,
+                      you must specify both secondary_zone_id and slave_read_only_count.'
                     type: number
                   slaveReplicaCount:
-                    description: |-
-                      The number of replica nodes in the secondary zone. If not specified, the value is assigned by the system based on the instance architecture.
-                      -> NOTE: replica_count/slave_replica_count (replica nodes) and read_only_count/slave_read_only_count (read-only nodes) are mutually exclusive. An instance cannot have both replicas and read-only nodes at the same time.
+                    description: The number of replica nodes in the secondary zone.
+                      If not specified, the value is assigned by the system based
+                      on the instance architecture.
                     type: number
                   srcdbInstanceId:
                     description: The ID of the source instance.
@@ -1544,6 +1628,11 @@ spec:
                     description: |-
                       Modifies the SSL status. Valid values: Disable, Enable and Update.
                       NOTE: This functionality is supported by Cluster mode (Redis 2.8, 4.0, 5.0) and Standard mode( Redis 2.8 only).
+                    type: string
+                  sslExpiredTime:
+                    description: 'The expiration time of the SSL certificate. NOTE:
+                      This is a best-effort attribute and may be empty when the upstream
+                      API does not return it.'
                     type: string
                   status:
                     description: The status of KVStore DBInstance.
@@ -1619,6 +1708,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
               observedGeneration:
                 description: |-
                   ObservedGeneration is the latest metadata.generation
