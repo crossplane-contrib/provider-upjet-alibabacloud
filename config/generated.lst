@@ -44,7 +44,6 @@
 "alicloud_cr_ee_sync_rule",
 "alicloud_cr_endpoint_acl_policy",
 "alicloud_cr_namespace",
-"alicloud_cr_repo",
 "alicloud_cr_scan_rule",
 "alicloud_cr_storage_domain_routing_rule",
 "alicloud_cr_vpc_endpoint_linked_vpc",
