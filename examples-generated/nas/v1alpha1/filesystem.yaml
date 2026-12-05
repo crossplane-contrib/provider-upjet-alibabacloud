@@ -1,0 +1,22 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: FileSystem
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/filesystem
+  labels:
+    testing.upbound.io/example-name: default
+  name: default
+spec:
+  forProvider:
+    description: ${var.name}
+    encryptType: 1
+    fileSystemType: standard
+    nfsAcl:
+    - enabled: true
+    protocolType: NFS
+    recycleBin:
+    - reservedDays: 10
+      status: Enable
+    region: cn-beijing
+    storageType: Capacity
+    zoneId: ${data.alicloud_nas_zones.default.zones.0.zone_id}
