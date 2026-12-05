@@ -113,6 +113,7 @@ func addGenerationOnlySchemaOmissions(pc *config.Provider) {
 var generationOnlySensitiveFields = map[string][]string{
 	"alicloud_db_instance":                          {"server_key", "babelfish_config.master_user_password"},
 	"alicloud_db_readonly_instance":                 {"server_key"},
+	"alicloud_nas_file_system":                      {"keytab"},
 	"alicloud_ssl_certificates_service_certificate": {"cert"},
 }
 

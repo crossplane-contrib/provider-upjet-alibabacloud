@@ -15,6 +15,7 @@ const (
 	FCV3                   = ShortGroup("fcv3")
 	KMS                    = ShortGroup("kms")
 	MessageService         = ShortGroup("messageservice")
+	NAS                    = ShortGroup("nas")
 	NLB                    = ShortGroup("nlb")
 	OOS                    = ShortGroup("oos")
 	OSS                    = ShortGroup("oss")

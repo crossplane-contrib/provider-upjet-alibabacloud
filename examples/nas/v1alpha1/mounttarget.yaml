@@ -1,0 +1,94 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: MountTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+    uptest.upbound.io/timeout: "600"
+  labels:
+    testing.upbound.io/example-name: nas-mounttarget
+  name: nas-mounttarget
+spec:
+  forProvider:
+    accessGroupNameRef:
+      name: nas-mounttarget-group
+    fileSystemIdRef:
+      name: nas-mounttarget-filesystem
+    networkType: Vpc
+    region: us-east-1
+    vpcIdRef:
+      name: nas-mounttarget-vpc
+    vswitchIdRef:
+      name: nas-mounttarget-vswitch
+
+---
+
+# Delete the mount target before deleting its file system.
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: FileSystem
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+    uptest.upbound.io/timeout: "600"
+  labels:
+    testing.upbound.io/example-name: nas-mounttarget-filesystem
+  name: nas-mounttarget-filesystem
+spec:
+  forProvider:
+    description: crossplane-nas-mounttarget
+    fileSystemType: standard
+    protocolType: NFS
+    region: us-east-1
+    storageType: Capacity
+    zoneId: us-east-1b
+
+---
+
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: nas-mounttarget-group
+  name: nas-mounttarget-group
+spec:
+  forProvider:
+    accessGroupName: crossplane-nas-mounttarget
+    accessGroupType: Vpc
+    fileSystemType: standard
+    region: us-east-1
+
+---
+
+apiVersion: vpc.alibabacloud.crossplane.io/v1alpha1
+kind: Vswitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: nas-mounttarget-vswitch
+  name: nas-mounttarget-vswitch
+spec:
+  forProvider:
+    cidrBlock: 172.16.0.0/24
+    region: us-east-1
+    vpcIdRef:
+      name: nas-mounttarget-vpc
+    vswitchName: crossplane-nas-mounttarget
+    zoneId: us-east-1b
+
+---
+
+apiVersion: vpc.alibabacloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: nas-mounttarget-vpc
+  name: nas-mounttarget-vpc
+spec:
+  forProvider:
+    cidrBlock: 172.16.0.0/16
+    region: us-east-1
+    vpcName: crossplane-nas-mounttarget
