@@ -14,9 +14,7 @@ spec:
     fileSystemIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example
-    networkTypeSelector:
-      matchLabels:
-        testing.upbound.io/example-name: example
+    networkType: Vpc
     region: cn-beijing
     vpcIdSelector:
       matchLabels:

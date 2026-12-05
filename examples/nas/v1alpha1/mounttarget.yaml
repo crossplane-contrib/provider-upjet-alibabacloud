@@ -22,13 +22,13 @@ spec:
 
 ---
 
-# Delete the mount target before deleting its file system.
 apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
 kind: FileSystem
 metadata:
   annotations:
     meta.upbound.io/example-id: nas/v1alpha1/mounttarget
     uptest.upbound.io/timeout: "600"
+    uptest.upbound.io/pre-delete-hook: testhooks/delete-mounttarget.sh
   labels:
     testing.upbound.io/example-name: nas-mounttarget-filesystem
   name: nas-mounttarget-filesystem

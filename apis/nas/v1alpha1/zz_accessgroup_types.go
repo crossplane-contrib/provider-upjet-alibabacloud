@@ -26,12 +26,6 @@ type AccessGroupInitParameters struct {
 
 	// File system type.
 	FileSystemType *string `json:"fileSystemType,omitempty" tf:"file_system_type,omitempty"`
-
-	// (Deprecated since v1.218.0) Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
-	// (Deprecated since v1.218.0) Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
-	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type AccessGroupObservation struct {
@@ -54,14 +48,8 @@ type AccessGroupObservation struct {
 	// The ID of the resource supplied above. The value is formulated as <access_group_name>:<file_system_type>.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Deprecated since v1.218.0) Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
 	// (Available since v1.256.0) The region ID.
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
-
-	// (Deprecated since v1.218.0) Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
-	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type AccessGroupParameters struct {
@@ -82,18 +70,10 @@ type AccessGroupParameters struct {
 	// +kubebuilder:validation:Optional
 	FileSystemType *string `json:"fileSystemType,omitempty" tf:"file_system_type,omitempty"`
 
-	// (Deprecated since v1.218.0) Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
-	// +kubebuilder:validation:Optional
-	Name *string `json:"name,omitempty" tf:"name,omitempty"`
-
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"-"`
-
-	// (Deprecated since v1.218.0) Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
-	// +kubebuilder:validation:Optional
-	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 // AccessGroupSpec defines the desired state of AccessGroup

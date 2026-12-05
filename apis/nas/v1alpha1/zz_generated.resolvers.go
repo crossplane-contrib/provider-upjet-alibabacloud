@@ -205,22 +205,6 @@ func (mg *MountTarget) ResolveReferences(ctx context.Context, c client.Reader) e
 	mg.Spec.ForProvider.FileSystemIDRef = rsp.ResolvedReference
 
 	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
-		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.NetworkType),
-		Extract:      resource.ExtractParamPath("access_group_type", false),
-		Reference:    mg.Spec.ForProvider.NetworkTypeRef,
-		Selector:     mg.Spec.ForProvider.NetworkTypeSelector,
-		To: reference.To{
-			List:    &AccessGroupList{},
-			Managed: &AccessGroup{},
-		},
-	})
-	if err != nil {
-		return errors.Wrap(err, "mg.Spec.ForProvider.NetworkType")
-	}
-	mg.Spec.ForProvider.NetworkType = reference.ToPtrValue(rsp.ResolvedValue)
-	mg.Spec.ForProvider.NetworkTypeRef = rsp.ResolvedReference
-
-	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.SecurityGroupID),
 		Extract:      reference.ExternalName(),
 		Reference:    mg.Spec.ForProvider.SecurityGroupIDRef,
@@ -299,22 +283,6 @@ func (mg *MountTarget) ResolveReferences(ctx context.Context, c client.Reader) e
 	}
 	mg.Spec.InitProvider.FileSystemID = reference.ToPtrValue(rsp.ResolvedValue)
 	mg.Spec.InitProvider.FileSystemIDRef = rsp.ResolvedReference
-
-	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
-		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.NetworkType),
-		Extract:      resource.ExtractParamPath("access_group_type", false),
-		Reference:    mg.Spec.InitProvider.NetworkTypeRef,
-		Selector:     mg.Spec.InitProvider.NetworkTypeSelector,
-		To: reference.To{
-			List:    &AccessGroupList{},
-			Managed: &AccessGroup{},
-		},
-	})
-	if err != nil {
-		return errors.Wrap(err, "mg.Spec.InitProvider.NetworkType")
-	}
-	mg.Spec.InitProvider.NetworkType = reference.ToPtrValue(rsp.ResolvedValue)
-	mg.Spec.InitProvider.NetworkTypeRef = rsp.ResolvedReference
 
 	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.SecurityGroupID),

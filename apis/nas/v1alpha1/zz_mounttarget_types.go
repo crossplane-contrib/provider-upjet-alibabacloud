@@ -44,17 +44,7 @@ type MountTargetInitParameters struct {
 	FileSystemIDSelector *v1.Selector `json:"fileSystemIdSelector,omitempty" tf:"-"`
 
 	// Network type.
-	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/nas/v1alpha1.AccessGroup
-	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/pkg/resource.ExtractParamPath("access_group_type",false)
 	NetworkType *string `json:"networkType,omitempty" tf:"network_type,omitempty"`
-
-	// Reference to a AccessGroup in nas to populate networkType.
-	// +kubebuilder:validation:Optional
-	NetworkTypeRef *v1.Reference `json:"networkTypeRef,omitempty" tf:"-"`
-
-	// Selector for a AccessGroup in nas to populate networkType.
-	// +kubebuilder:validation:Optional
-	NetworkTypeSelector *v1.Selector `json:"networkTypeSelector,omitempty" tf:"-"`
 
 	// The ID of the security group.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/ecs/v1alpha1.SecurityGroup
@@ -163,18 +153,8 @@ type MountTargetParameters struct {
 	FileSystemIDSelector *v1.Selector `json:"fileSystemIdSelector,omitempty" tf:"-"`
 
 	// Network type.
-	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-alibabacloud/apis/nas/v1alpha1.AccessGroup
-	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/pkg/resource.ExtractParamPath("access_group_type",false)
 	// +kubebuilder:validation:Optional
 	NetworkType *string `json:"networkType,omitempty" tf:"network_type,omitempty"`
-
-	// Reference to a AccessGroup in nas to populate networkType.
-	// +kubebuilder:validation:Optional
-	NetworkTypeRef *v1.Reference `json:"networkTypeRef,omitempty" tf:"-"`
-
-	// Selector for a AccessGroup in nas to populate networkType.
-	// +kubebuilder:validation:Optional
-	NetworkTypeSelector *v1.Selector `json:"networkTypeSelector,omitempty" tf:"-"`
 
 	// Region is the region you'd like your resource to be created in.
 	// +upjet:crd:field:TFTag=-
