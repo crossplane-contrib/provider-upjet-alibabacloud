@@ -261,7 +261,7 @@ jobs:
         run: |
           eval $(make --no-print-directory build.vars)
           ${KUBECTL} delete managed --all --wait=false || true
-          hook=examples/alb/v1alpha1/testhooks/delete-security-team-groups.sh
+          hook=examples/cluster/alb/v1alpha1/testhooks/delete-security-team-groups.sh
           if [ -x "${hook}" ]; then
             KUBECTL="${KUBECTL}" "${hook}" || true
           fi
