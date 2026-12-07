@@ -64,6 +64,7 @@ var generationOnlySchemaOmissions = map[string][]string{
 	"alicloud_log_project":                          {"name"},
 	"alicloud_log_store":                            {"name", "project"},
 	"alicloud_message_service_topic":                {"logging_enabled"},
+	"alicloud_nas_access_group":                     {"name", "type"},
 	"alicloud_nlb_load_balancer":                    {"deletion_protection_enabled", "deletion_protection_reason", "modification_protection_status", "modification_protection_reason"},
 	"alicloud_oos_parameter":                        {"value_wo", "value_wo_version"},
 	"alicloud_oss_bucket":                           {"acl", "logging_isenable", "referer_config", "policy"},
@@ -113,6 +114,7 @@ func addGenerationOnlySchemaOmissions(pc *config.Provider) {
 var generationOnlySensitiveFields = map[string][]string{
 	"alicloud_db_instance":                          {"server_key", "babelfish_config.master_user_password"},
 	"alicloud_db_readonly_instance":                 {"server_key"},
+	"alicloud_nas_file_system":                      {"keytab"},
 	"alicloud_ssl_certificates_service_certificate": {"cert"},
 }
 

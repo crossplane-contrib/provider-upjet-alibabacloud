@@ -1,0 +1,17 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: FileSystem
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/filesystem
+    uptest.upbound.io/timeout: "600"
+  labels:
+    testing.upbound.io/example-name: nas-filesystem
+  name: nas-filesystem
+spec:
+  forProvider:
+    description: crossplane-nas-filesystem
+    fileSystemType: standard
+    protocolType: NFS
+    region: us-east-1
+    storageType: Capacity
+    zoneId: us-east-1b
