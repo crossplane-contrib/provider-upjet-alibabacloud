@@ -11,7 +11,7 @@ on:
 env:
   # Common versions
   GO_VERSION: '1.27.4'
-  GOLANGCI_VERSION: 'v2.15.0'
+  GOLANGCI_VERSION: 'v2.16.0'
   DOCKER_BUILDX_VERSION: 'v0.39.1'
   # go mod download intermittently fails against proxy.golang.org with
   # "stream error ... INTERNAL_ERROR; received from peer" on this runner,
