@@ -153,6 +153,12 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"alicloud_message_service_subscription": config.IdentifierFromProvider,
 	"alicloud_message_service_topic":        config.IdentifierFromProvider,
 
+	// NAS. The SDK supplies Terraform IDs, including composite IDs.
+	"alicloud_nas_access_group": config.IdentifierFromProvider,
+	"alicloud_nas_access_rule":  config.IdentifierFromProvider,
+	"alicloud_nas_file_system":  config.IdentifierFromProvider,
+	"alicloud_nas_mount_target": config.IdentifierFromProvider,
+
 	// OOS
 	"alicloud_oos_template":               config.IdentifierFromProvider,
 	"alicloud_oos_parameter":              config.IdentifierFromProvider,

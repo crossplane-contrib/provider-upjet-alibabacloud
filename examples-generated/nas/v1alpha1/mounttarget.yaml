@@ -1,0 +1,97 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: MountTarget
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    fileSystemIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    networkType: Vpc
+    region: cn-beijing
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vswitchIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accessGroupName: access_group_xxx
+    accessGroupType: Vpc
+    description: test_access_group
+    fileSystemType: extreme
+    region: cn-beijing
+
+---
+
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: FileSystem
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    capacity: 100
+    fileSystemType: extreme
+    protocolType: NFS
+    region: cn-beijing
+    storageType: advance
+    zoneId: ${local.zone_id}
+
+---
+
+apiVersion: vpc.alibabacloud.crossplane.io/v1alpha1
+kind: VPC
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cidrBlock: 172.17.3.0/24
+    region: cn-beijing
+    vpcName: terraform-example
+
+---
+
+apiVersion: vpc.alibabacloud.crossplane.io/v1alpha1
+kind: Vswitch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/mounttarget
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    cidrBlock: 172.17.3.0/24
+    region: cn-beijing
+    vpcIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    vswitchName: terraform-example
+    zoneId: ${local.zone_id}

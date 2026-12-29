@@ -1,0 +1,15 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/accessgroup
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    accessGroupName: terraform-example-${random_integer.default.result}
+    accessGroupType: Vpc
+    description: terraform-example
+    fileSystemType: extreme
+    region: cn-beijing

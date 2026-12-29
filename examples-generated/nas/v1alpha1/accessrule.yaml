@@ -1,0 +1,37 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/accessrule
+  labels:
+    testing.upbound.io/example-name: default
+  name: default
+spec:
+  forProvider:
+    accessGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: default
+    fileSystemType: extreme
+    ipv6SourceCidrIp: ::1
+    priority: 1
+    region: cn-beijing
+    rwAccessType: RDONLY
+    userAccessType: no_squash
+
+---
+
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/accessrule
+  labels:
+    testing.upbound.io/example-name: default
+  name: default
+spec:
+  forProvider:
+    accessGroupName: terraform-example-${random_integer.default.result}
+    accessGroupType: Vpc
+    description: ExtremeAccessGroup
+    fileSystemType: extreme
+    region: cn-beijing

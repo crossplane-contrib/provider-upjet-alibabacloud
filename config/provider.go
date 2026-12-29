@@ -34,6 +34,7 @@ import (
 	"github.com/crossplane-contrib/provider-alibabacloud/config/ecs"
 	"github.com/crossplane-contrib/provider-alibabacloud/config/kms"
 	"github.com/crossplane-contrib/provider-alibabacloud/config/messageservice"
+	"github.com/crossplane-contrib/provider-alibabacloud/config/nas"
 	"github.com/crossplane-contrib/provider-alibabacloud/config/nlb"
 	"github.com/crossplane-contrib/provider-alibabacloud/config/oos"
 	"github.com/crossplane-contrib/provider-alibabacloud/config/oss"
@@ -161,6 +162,7 @@ func GetProvider(_ context.Context, generationProvider bool) (*ujconfig.Provider
 		fcv3.Configure,
 		kms.Configure,
 		messageservice.Configure,
+		nas.Configure,
 		nlb.Configure,
 		oos.Configure,
 		oss.Configure,

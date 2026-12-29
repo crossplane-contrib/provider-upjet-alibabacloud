@@ -1,0 +1,35 @@
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/accessrule
+  labels:
+    testing.upbound.io/example-name: nas-accessrule
+  name: nas-accessrule
+spec:
+  forProvider:
+    accessGroupNameRef:
+      name: nas-accessrule-group
+    fileSystemType: standard
+    priority: 1
+    region: us-east-1
+    rwAccessType: RDONLY
+    sourceCidrIp: 172.16.0.0/24
+    userAccessType: root_squash
+
+---
+
+apiVersion: nas.alibabacloud.crossplane.io/v1alpha1
+kind: AccessGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nas/v1alpha1/accessrule
+  labels:
+    testing.upbound.io/example-name: nas-accessrule-group
+  name: nas-accessrule-group
+spec:
+  forProvider:
+    accessGroupName: crossplane-nas-accessrule
+    accessGroupType: Vpc
+    fileSystemType: standard
+    region: us-east-1

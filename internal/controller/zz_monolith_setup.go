@@ -122,6 +122,10 @@ import (
 	queue "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/messageservice/queue"
 	subscription "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/messageservice/subscription"
 	topicmessageservice "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/messageservice/topic"
+	accessgroup "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/nas/accessgroup"
+	accessrule "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/nas/accessrule"
+	filesystem "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/nas/filesystem"
+	mounttarget "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/nas/mounttarget"
 	loadbalancernlb "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/nlb/loadbalancer"
 	application "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/oos/application"
 	applicationgroup "github.com/crossplane-contrib/provider-alibabacloud/internal/controller/oos/applicationgroup"
@@ -359,6 +363,10 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		queue.Setup,
 		subscription.Setup,
 		topicmessageservice.Setup,
+		accessgroup.Setup,
+		accessrule.Setup,
+		filesystem.Setup,
+		mounttarget.Setup,
 		loadbalancernlb.Setup,
 		application.Setup,
 		applicationgroup.Setup,
